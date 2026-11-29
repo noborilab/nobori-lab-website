@@ -44,6 +44,8 @@ Prioritise maintainability over cleverness. Prefer simple React components, expl
 - `src/data/news.js` — news items
 - `src/data/projects.js` — research projects
 - `src/data/gallery.js` — lab photo gallery
+- `src/data/origins.js` — countries lab members come from, for the "Where we come from" map (aggregate lists only, never tied to individuals)
+- `src/data/sciart.js` — Sci-Art downloads; cards are built from the files in `public/images/sci-art/`
 
 - `src/data/topics.js` — stand-alone topic pages (`/phytomap/`, `/primer-cells/`); each joins a project from `projects.js` with papers from `publications.js` by id, plus an optional `faq`
 - `src/data/resources.js` — the "Tools & data" list; built from every project's `resources`, with an `extra` array for anything else
@@ -62,6 +64,7 @@ Prioritise maintainability over cleverness. Prefer simple React components, expl
 
 ### Build
 - `npm run build` runs `vite build`, then `scripts/prerender.mjs`, which writes each page's static HTML into `dist/` (home page plus one folder per topic) and regenerates `dist/sitemap.xml`. Components rendered there must not touch `window`, `document` or `sessionStorage` during render (effects and event handlers are fine).
+- `npm run origins-gif` renders the "Where we come from" animation (origins map plus current members' photos) to `public/images/sci-art/where-we-come-from.{gif,mp4}` and its card preview in `public/images/sci-art-previews/`. Run it after `src/data/team.js` or `src/data/origins.js` changes and commit the outputs. Needs Chrome, `ffmpeg` and `img2webp` (`brew install ffmpeg webp`); `-- --preview` renders four stills for a quick look.
 
 ### Public assets
 - `public/images/` — publication figures, team photos, gallery images, lab logo
@@ -194,9 +197,10 @@ HEIC rule:
 
 After all inbox processing:
 1. If any images were added (members, gallery, papers), run `npm run optimize-images` to generate their thumbs in `src/assets/thumbs/`.
-2. Run `npm run build`.
-3. Summarise all moved/edited files.
-4. Remind the user to commit when ready; push/deploy only according to their workflow.
+2. If members joined or left, or their countries changed in `src/data/origins.js`, run `npm run origins-gif` to regenerate the "Where we come from" animation.
+3. Run `npm run build`.
+4. Summarise all moved/edited files.
+5. Remind the user to commit when ready; push/deploy only according to their workflow.
 
 ---
 

@@ -1,0 +1,209 @@
+<!doctype html>
+<!--
+  Stage for scripts/origins-gif.mjs: the "Where we come from" animation.
+  Rendered headlessly, one frame at a time, through window.render(t).
+  __ROOT__ is replaced with the repository's file:// URL; data.js (written
+  next to this file by the script) defines WORLD, CURRENT, ALUMNI and TEAM.
+  Map geometry mirrors src/components/OriginsMap.jsx.
+-->
+<html>
+<head>
+<meta charset="utf-8">
+<style>
+  @font-face { font-family: 'IBM Plex Mono'; font-weight: 400; src: url('__ROOT__/public/fonts/ibm-plex-mono-latin-400-normal.woff2'); }
+  html, body { margin: 0; width: 1200px; height: 675px; overflow: hidden; background: #FAFAF6; }
+  #stage { position: relative; width: 1200px; height: 675px; }
+  .mono { font-family: 'IBM Plex Mono', monospace; text-transform: uppercase; letter-spacing: 0.2em; font-size: 12px; color: rgba(28,30,34,0.5); }
+  #label { position: absolute; left: 64px; top: 34px; display: flex; align-items: center; gap: 14px; }
+  #label i { display: block; width: 40px; height: 1px; background: rgba(28,30,34,0.3); }
+  #brand { position: absolute; right: 64px; top: 34px; }
+  #map { position: absolute; left: 70px; top: 66px; width: 1060px; }
+  #strip { position: absolute; left: 64px; right: 64px; top: 572px; height: 64px; }
+  #legend { position: absolute; left: 64px; top: 516px; display: flex; gap: 22px; font-size: 11px; letter-spacing: 0.15em; }
+  .key { display: inline-flex; align-items: center; gap: 8px; }
+  .key i { display: block; width: 7px; height: 7px; border-radius: 50%; box-sizing: border-box; }
+  .key-current i { background: rgba(107,143,107,0.85); }
+  .key-alumni i { border: 1px solid rgba(107,143,107,0.6); }
+  .ph { position: absolute; top: 0; width: 64px; height: 64px; border-radius: 50%; overflow: hidden; background: #EAE7DF; box-shadow: 0 0 0 2px #FAFAF6, 0 0 0 3px rgba(28,30,34,0.10); }
+  .ph img { width: 100%; height: 100%; object-fit: cover; display: block; }
+  .land { fill: #E6E2D8; stroke: rgba(28,30,34,0.12); stroke-width: 0.5; }
+</style>
+</head>
+<body>
+<div id="stage">
+  <div id="label" class="mono"><i></i>Where we come from</div>
+  <div id="brand" class="mono">Nobori Lab &middot; The Sainsbury Laboratory</div>
+  <svg id="map" xmlns="http://www.w3.org/2000/svg"></svg>
+  <div id="legend" class="mono">
+    <span class="key key-current"><i></i>current members</span>
+    <span class="key key-alumni"><i></i>alumni</span>
+  </div>
+  <div id="strip"></div>
+</div>
+<script src="data.js"></script>
+<script>
+// ── Same geometry as src/components/OriginsMap.jsx ────────────────────────────
+const NORWICH = [1.3, 52.63]
+const VB_W = 960, PAD = 8, RAD = Math.PI / 180
+const clamp = (v, lo, hi) => Math.min(hi, Math.max(lo, v))
+const polys = (f) => (f.geometry.type === 'Polygon' ? [f.geometry.coordinates] : f.geometry.coordinates)
+function ne1(lon, lat) {
+  const l = lon * RAD, p = lat * RAD, p2 = p * p, p4 = p2 * p2
+  return [
+    l * (0.8707 - 0.131979 * p2 + p4 * (-0.013791 + p4 * (0.003971 * p2 - 0.001529 * p4))),
+    p * (1.007226 + p2 * (0.015085 + p4 * (-0.044475 + 0.028874 * p2 - 0.005916 * p4))),
+  ]
+}
+function buildProjection(features) {
+  let minX = Infinity, maxX = -Infinity, minY = Infinity, maxY = -Infinity
+  for (const f of features) for (const poly of polys(f)) for (const ring of poly) for (const [lo, la] of ring) {
+    const [x, y] = ne1(lo, la)
+    if (x < minX) minX = x; if (x > maxX) maxX = x; if (y < minY) minY = y; if (y > maxY) maxY = y
+  }
+  const scale = (VB_W - 2 * PAD) / (maxX - minX)
+  return { height: (maxY - minY) * scale + 2 * PAD, project: (lo, la) => { const [x, y] = ne1(lo, la); return [(x - minX) * scale + PAD, (maxY - y) * scale + PAD] } }
+}
+function featurePath(f, project) {
+  let d = ''
+  for (const poly of polys(f)) for (const ring of poly) {
+    ring.forEach(([lo, la], i) => { const [x, y] = project(lo, la); d += (i ? 'L' : 'M') + x.toFixed(1) + ',' + y.toFixed(1) })
+    d += 'Z'
+  }
+  return d
+}
+function mainCentroid(f) {
+  let best = null, bestArea = -1
+  for (const poly of polys(f)) {
+    const ring = poly[0]; let a = 0, cx = 0, cy = 0
+    for (let i = 0; i < ring.length - 1; i++) {
+      const c = ring[i][0] * ring[i + 1][1] - ring[i + 1][0] * ring[i][1]
+      a += c; cx += (ring[i][0] + ring[i + 1][0]) * c; cy += (ring[i][1] + ring[i + 1][1]) * c
+    }
+    const area = Math.abs(a)
+    if (area > bestArea) { bestArea = area; best = area > 0 ? [cx / (3 * a), cy / (3 * a)] : ring[0] }
+  }
+  return best
+}
+function arcGeometry(x1, y1, x2, y2) {
+  const dx = x2 - x1, dy = y2 - y1, chord = Math.hypot(dx, dy) || 1
+  let px = -dy / chord, py = dx / chord
+  if (py > 0) { px = -px; py = -py }
+  const k = Math.min(chord * 0.18, 60)
+  const cx = (x1 + x2) / 2 + px * k, cy = (y1 + y2) / 2 + py * k
+  let len = 0, qx = x1, qy = y1
+  for (let i = 1; i <= 16; i++) {
+    const t = i / 16, u = 1 - t
+    const sx = u * u * x1 + 2 * u * t * cx + t * t * x2, sy = u * u * y1 + 2 * u * t * cy + t * t * y2
+    len += Math.hypot(sx - qx, sy - qy); qx = sx; qy = sy
+  }
+  return { d: `M${x1.toFixed(1)},${y1.toFixed(1)} Q${cx.toFixed(1)},${cy.toFixed(1)} ${x2.toFixed(1)},${y2.toFixed(1)}`, len }
+}
+
+// ── Scene ────────────────────────────────────────────────────────────────────
+const { project, height } = buildProjection(WORLD.features)
+const byIso = new Map(WORLD.features.map((f) => [f.properties.iso, f]))
+const origin = (code, alumni) => { const f = byIso.get(code); if (!f) return null; const [x, y] = project(...mainCentroid(f)); return { code, x, y, alumni } }
+const cur = new Set(CURRENT)
+const origins = [...CURRENT.map((c) => origin(c, false)), ...ALUMNI.filter((c) => !cur.has(c)).map((c) => origin(c, true))].filter(Boolean)
+const [nx, ny] = project(...NORWICH)
+const arcs = origins.filter((o) => o.code !== 'GB').map((o) => {
+  const { d, len } = arcGeometry(o.x, o.y, nx, ny)
+  return { ...o, d, len, travel: clamp(len / 350, 0.4, 1.1), cometC: clamp(10 / len, 0.02, 0.5), pulseDur: clamp(len / 170, 0.9, 2.4) }
+})
+const maxTravel = Math.max(...arcs.map((a) => a.travel))
+const T0 = 0.7                                   // draw-in starts
+const arrival = T0 + 0.3 + maxTravel             // every arc lands here
+arcs.forEach((a) => { a.delay = T0 + 0.3 + maxTravel - a.travel })
+
+const NS = 'http://www.w3.org/2000/svg'
+const svg = document.getElementById('map')
+svg.setAttribute('viewBox', `0 0 ${VB_W} ${height.toFixed(1)}`)
+svg.style.height = (1060 * height / VB_W) + 'px'
+const el = (name, attrs, parent = svg) => { const e = document.createElementNS(NS, name); for (const k in attrs) e.setAttribute(k, attrs[k]); parent.appendChild(e); return e }
+
+const gLand = el('g', {})
+WORLD.features.forEach((f) => el('path', { d: featurePath(f, project), class: 'land' }, gLand))
+const gArcs = el('g', { fill: 'none' })
+const SAGE = '#6B8F6B', NAVY = '#2E3A5C'
+const SC = 1060 / VB_W                           // viewBox unit → screen px
+arcs.forEach((a) => {
+  a.base = el('path', { d: a.d, stroke: SAGE, 'stroke-width': a.alumni ? 1.3 / SC : 1.5 / SC, 'stroke-linecap': 'round', pathLength: 1, 'stroke-opacity': 0 }, gArcs)
+  a.base.style.strokeDasharray = '1 1'
+  a.comet = el('path', { d: a.d, stroke: SAGE, 'stroke-width': 2.6 / SC, 'stroke-linecap': 'round', pathLength: 1, 'stroke-opacity': 0 }, gArcs)
+  a.comet.style.strokeDasharray = `${a.cometC} 2`
+})
+const gDots = el('g', {})
+origins.forEach((o) => {
+  o.dot = o.alumni
+    ? el('circle', { cx: o.x, cy: o.y, r: 2.6, fill: 'none', stroke: SAGE, 'stroke-width': 1.1 / SC }, gDots)
+    : el('circle', { cx: o.x, cy: o.y, r: 3.4, fill: SAGE }, gDots)
+  o.dot.setAttribute('opacity', 0)
+})
+const ripples = Array.from({ length: origins.length + 1 }, () => el('circle', { cx: nx, cy: ny, r: 4.6, fill: 'none', stroke: NAVY, 'stroke-width': 1.2 / SC, opacity: 0 }))
+el('circle', { cx: nx, cy: ny, r: 5, fill: NAVY })
+
+// Comets run one after another once the arcs have landed
+const currentArcs = arcs.filter((a) => !a.alumni)
+const COMET_START = arrival + 0.7, COMET_GAP = 0.5
+currentArcs.forEach((a, i) => { a.cStart = COMET_START + i * COMET_GAP; a.cEnd = a.cStart + a.pulseDur })
+const rippleTimes = [arrival, ...currentArcs.map((a) => a.cEnd)]
+
+// Photos, centred in a row; deliberately not tied to any country
+const strip = document.getElementById('strip')
+const PH = 64, GAP = 14, X0 = (1072 - (TEAM.length * PH + (TEAM.length - 1) * GAP)) / 2
+const photos = TEAM.map((m, i) => {
+  const d = document.createElement('div'); d.className = 'ph'; d.style.left = (X0 + i * (PH + GAP)) + 'px'
+  const im = document.createElement('img'); im.src = m.src; im.alt = ''; d.appendChild(im); strip.appendChild(d)
+  return d
+})
+const PHOTO_START = arrival + 0.1, PHOTO_GAP = 0.13
+
+// ── Time → frame ─────────────────────────────────────────────────────────────
+const LOOP = 11
+const easeOut = (u) => 1 - Math.pow(1 - clamp(u, 0, 1), 3)
+const easeInOut = (u) => { u = clamp(u, 0, 1); return u < 0.5 ? 2 * u * u : 1 - Math.pow(-2 * u + 2, 2) / 2 }
+const easeBack = (u) => { u = clamp(u, 0, 1); const c = 1.4; return 1 + (c + 1) * Math.pow(u - 1, 3) + c * Math.pow(u - 1, 2) }
+const FADE_START = 9.6, FADE_END = 10.6
+
+window.render = (t) => {
+  const out = 1 - clamp((t - FADE_START) / (FADE_END - FADE_START), 0, 1)   // everything but the map fades back to the opening frame
+  arcs.forEach((a) => {
+    if (a.alumni) {
+      a.base.style.strokeDashoffset = 0
+      a.base.setAttribute('stroke-opacity', 0.2 * clamp((t - (arrival + 1.2)) / 0.6, 0, 1) * out)
+    } else {
+      const u = (t - a.delay) / a.travel
+      a.base.style.strokeDashoffset = 1 - easeOut(u)
+      a.base.setAttribute('stroke-opacity', (u <= 0 ? 0 : 0.5) * out)
+      const cu = (t - a.cStart) / a.pulseDur
+      const on = cu > 0 && cu < 1
+      a.comet.style.strokeDashoffset = 0.5 - 1.55 * easeInOut(cu)
+      a.comet.setAttribute('stroke-opacity', on ? 0.95 * out : 0)
+    }
+  })
+  origins.forEach((o) => {
+    const start = o.alumni ? arrival + 1.2 : arcs.find((a) => a.code === o.code)?.delay ?? T0
+    const a = o.alumni ? clamp((t - start) / 0.6, 0, 1) : clamp((t - start) / 0.35, 0, 1)
+    o.dot.setAttribute('opacity', (o.alumni ? 0.5 : 0.85) * a * out)
+  })
+  ripples.forEach((r, i) => {
+    const rt = rippleTimes[i]
+    if (rt === undefined) { r.setAttribute('opacity', 0); return }
+    const u = (t - rt) / 0.9
+    if (u <= 0 || u >= 1) { r.setAttribute('opacity', 0); return }
+    r.setAttribute('r', 4.6 * (1 + 2.4 * easeOut(u)))
+    r.setAttribute('opacity', (u < 0.18 ? u / 0.18 : 1 - (u - 0.18) / 0.82) * 0.4 * out)
+  })
+  photos.forEach((p, i) => {
+    const u = (t - (PHOTO_START + i * PHOTO_GAP)) / 0.45
+    const s = 0.6 + 0.4 * easeBack(u)
+    p.style.opacity = clamp(u * 1.6, 0, 1) * out
+    p.style.transform = `scale(${s})`
+  })
+}
+window.LOOP = LOOP
+window.render(0)
+window.READY = true
+</script>
+</body>
+</html>
