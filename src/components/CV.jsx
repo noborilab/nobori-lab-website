@@ -95,7 +95,8 @@ export default function CV() {
     <section id="cv" className="py-24 bg-bg px-6">
       <div className="max-w-5xl mx-auto">
         {/* Section label */}
-        <TypewriterLabel text="Tatsuya Nobori" className="mb-14" />
+        {/* The name is the h2 just below, so this label stays a plain paragraph */}
+        <TypewriterLabel text="Tatsuya Nobori" as="p" className="mb-14" />
 
         <div className="flex flex-col md:flex-row gap-12 md:gap-16">
           {/* Left — photo + identity */}

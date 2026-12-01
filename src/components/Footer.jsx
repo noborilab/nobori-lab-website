@@ -11,7 +11,7 @@ export default function Footer() {
           </p>
         </div>
 
-        <nav className="flex gap-6 flex-wrap justify-center">
+        <nav aria-label="Footer" className="flex gap-6 flex-wrap justify-center">
           {[
             ['Projects', '#projects'],
             ['Tools & data', '#resources'],

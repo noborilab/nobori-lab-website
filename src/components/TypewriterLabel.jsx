@@ -1,7 +1,10 @@
 import { useState, useEffect, useRef } from 'react'
 import { useReducedMotion } from '../hooks/useReducedMotion'
 
-export default function TypewriterLabel({ text, className = '', lineClassName = '' }) {
+// Section label. Rendered as a heading (h2 unless `as` says otherwise) so the
+// page has an outline; the typing effect is visual only, and assistive
+// technology and the static HTML get the whole text at once.
+export default function TypewriterLabel({ text, className = '', lineClassName = '', as: Tag = 'h2' }) {
   const reduced = useReducedMotion()
   // With reduced motion the label is simply there: no typing, no cursor.
   const [typedCount, setVisibleCount] = useState(0)
@@ -68,26 +71,29 @@ export default function TypewriterLabel({ text, className = '', lineClassName = 
       />
 
       {/* Text with cursor */}
-      <p className="font-mono text-[15px] uppercase tracking-[0.2em] text-text/40 whitespace-nowrap">
-        <span>{text.slice(0, visibleCount)}</span>
-        {/* Invisible remaining text to reserve space */}
-        <span style={{ visibility: 'hidden' }}>{text.slice(visibleCount)}</span>
-        {/* Blinking cursor */}
-        {started && !reduced && (cursorVisible || !done) && (
-          <span
-            style={{
-              display: 'inline-block',
-              width: '1.5px',
-              height: '1em',
-              backgroundColor: 'currentColor',
-              marginLeft: '1px',
-              verticalAlign: 'text-bottom',
-              opacity: 0.5,
-              animation: done ? 'tw-blink 0.53s step-end infinite' : 'none',
-            }}
-          />
-        )}
-      </p>
+      <Tag className="font-mono text-[15px] uppercase tracking-[0.2em] text-text/40 whitespace-nowrap">
+        <span className="sr-only">{text}</span>
+        <span aria-hidden="true">
+          <span>{text.slice(0, visibleCount)}</span>
+          {/* Invisible remaining text to reserve space */}
+          <span style={{ visibility: 'hidden' }}>{text.slice(visibleCount)}</span>
+          {/* Blinking cursor */}
+          {started && !reduced && (cursorVisible || !done) && (
+            <span
+              style={{
+                display: 'inline-block',
+                width: '1.5px',
+                height: '1em',
+                backgroundColor: 'currentColor',
+                marginLeft: '1px',
+                verticalAlign: 'text-bottom',
+                opacity: 0.5,
+                animation: done ? 'tw-blink 0.53s step-end infinite' : 'none',
+              }}
+            />
+          )}
+        </span>
+      </Tag>
 
       <style>{`
         @keyframes tw-blink {

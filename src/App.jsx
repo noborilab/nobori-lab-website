@@ -23,9 +23,16 @@ import CommandPalette from './components/CommandPalette'
 export function SiteContent() {
   return (
     <>
+      {/* First stop for keyboard users: jump past the navigation */}
+      <a
+        href="#main"
+        className="sr-only focus:not-sr-only focus:fixed focus:top-3 focus:left-3 focus:z-[70] focus:rounded-full focus:bg-navy focus:px-4 focus:py-2 focus:font-mono focus:text-[13px] focus:uppercase focus:tracking-[0.1em] focus:text-white"
+      >
+        Skip to content
+      </a>
       <ScrollProgress />
       <Navbar />
-      <main>
+      <main id="main">
         <Hero />
         <Mission />
         <LabVideo />

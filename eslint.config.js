@@ -25,7 +25,7 @@ export default defineConfig([
     rules: {
       // `motion` is only ever used as <motion.div>, which core ESLint does not
       // count as a use of the import.
-      'no-unused-vars': ['error', { varsIgnorePattern: '^([A-Z_]|motion$)' }],
+      'no-unused-vars': ['error', { varsIgnorePattern: '^([A-Z_]|motion$)', argsIgnorePattern: '^[A-Z_]' }],
     },
   },
   {

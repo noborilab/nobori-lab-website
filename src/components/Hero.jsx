@@ -98,14 +98,17 @@ export default function Hero() {
             className="absolute inset-0 rounded-full blur-[60px] -z-10 scale-110"
             style={{ background: 'radial-gradient(circle, rgba(232,228,216,0.5) 0%, transparent 70%)' }}
           />
-          <img
-            data-hero-logo
-            src={animatedReady && !reduced ? LOGO_ANIMATED : LOGO_STILL}
-            alt="Nobori Lab"
-            width={1000}
-            height={1000}
-            className="w-[min(500px,calc(100vw-3rem))] h-auto"
-          />
+          {/* The logo is the page's h1 */}
+          <h1>
+            <img
+              data-hero-logo
+              src={animatedReady && !reduced ? LOGO_ANIMATED : LOGO_STILL}
+              alt="Nobori Lab"
+              width={1000}
+              height={1000}
+              className="w-[min(500px,calc(100vw-3rem))] h-auto"
+            />
+          </h1>
         </motion.div>
       </div>
 
@@ -145,7 +148,7 @@ export default function Hero() {
           Tatsuya Nobori, Group Leader
           <span className="absolute left-0 -bottom-0.5 h-px bg-navy w-0 group-hover/pi:w-full transition-all duration-300 ease-out" />
         </span>
-        <span className="inline-block text-[14px] transition-transform duration-300 ease-out group-hover/pi:translate-x-1">
+        <span aria-hidden="true" className="inline-block text-[14px] transition-transform duration-300 ease-out group-hover/pi:translate-x-1">
           &rarr;
         </span>
       </motion.a>
@@ -187,9 +190,10 @@ export default function Hero() {
         transition={{ delay: 1.4 }}
         style={parallax ? { opacity: contentOpacity, willChange: 'opacity' } : undefined}
         className="absolute bottom-10 hidden md:block"
+        aria-hidden="true"
       >
         <motion.div
-          animate={{ y: [0, 8, 0] }}
+          animate={reduced ? undefined : { y: [0, 8, 0] }}
           transition={{ duration: 2, repeat: Infinity }}
           className="w-5 h-8 border-2 border-text/20 rounded-full flex justify-center pt-1.5"
         >

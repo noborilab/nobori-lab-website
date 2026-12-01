@@ -75,7 +75,7 @@ export default function Contact() {
                   <span className="text-[19px] text-text/70 group-hover:text-navy transition-colors">
                     {link.label}
                   </span>
-                  <span className="text-text/40 group-hover:text-navy transition-colors">
+                  <span aria-hidden="true" className="text-text/40 group-hover:text-navy transition-colors">
                     &rarr;
                   </span>
                 </a>

@@ -374,7 +374,7 @@ export default function OriginsMap() {
 
   return (
     <Wrapper {...wrapperMotion} className="mt-16">
-      <TypewriterLabel text="Where we come from" />
+      <TypewriterLabel text="Where we come from" as="h3" />
 
       {/* Screen-reader summary — the map itself is decorative for AT */}
       <p className="sr-only">

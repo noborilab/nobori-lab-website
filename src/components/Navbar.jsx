@@ -51,8 +51,17 @@ export default function Navbar() {
     return () => observer.disconnect()
   }, [])
 
+  // Esc closes the mobile menu
+  useEffect(() => {
+    if (!mobileOpen) return
+    const onKey = (e) => { if (e.key === 'Escape') setMobileOpen(false) }
+    window.addEventListener('keydown', onKey)
+    return () => window.removeEventListener('keydown', onKey)
+  }, [mobileOpen])
+
   return (
     <motion.nav
+      aria-label="Main"
       initial={{ y: -80 }}
       animate={{ y: 0 }}
       transition={{ duration: 0.6, ease: 'easeOut' }}
@@ -79,6 +88,7 @@ export default function Navbar() {
               <a
                 key={link.href}
                 href={link.href}
+                aria-current={isActive ? 'location' : undefined}
                 className={`relative font-mono text-[12px] xl:text-[13px] uppercase tracking-[0.1em] transition-colors duration-200 whitespace-nowrap pb-1 ${
                   isActive ? 'text-navy' : 'text-text/60 hover:text-navy'
                 }`}
@@ -128,8 +138,11 @@ export default function Navbar() {
           </button>
           <button
             onClick={() => setMobileOpen(!mobileOpen)}
+            type="button"
             className="flex flex-col gap-1.5 p-2"
-            aria-label="Toggle menu"
+            aria-label="Menu"
+            aria-expanded={mobileOpen}
+            aria-controls="mobile-menu"
           >
             <span
               className={`block w-5 h-0.5 bg-text transition-transform ${
@@ -154,6 +167,7 @@ export default function Navbar() {
       <AnimatePresence>
         {mobileOpen && (
           <motion.div
+            id="mobile-menu"
             initial={{ opacity: 0, height: 0 }}
             animate={{ opacity: 1, height: 'auto' }}
             exit={{ opacity: 0, height: 0 }}
@@ -167,6 +181,7 @@ export default function Navbar() {
                   <a
                     key={link.href}
                     href={link.href}
+                    aria-current={isActive ? 'location' : undefined}
                     onClick={() => {
                       setMobileOpen(false)
                       setTimeout(() => {
