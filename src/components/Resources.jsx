@@ -18,14 +18,14 @@ export default function Resources() {
       <h3 className="font-display text-[28px] font-semibold text-navy leading-snug">
         Tools &amp; data
       </h3>
-      <p className="mt-1 text-[16px] text-text/60">
+      <p className="mt-1 text-[16px] text-text/65">
         Everything we share openly, in one place.
       </p>
 
       <dl className="mt-6 grid gap-x-10 gap-y-6 sm:grid-cols-2">
         {resourcesByType.map((group) => (
           <div key={group.type}>
-            <dt className="font-mono text-[12px] uppercase tracking-[0.15em] text-sage">
+            <dt className="font-mono text-[12px] uppercase tracking-[0.15em] text-sage-ink">
               {group.type}
             </dt>
             <dd className="mt-2">
@@ -36,10 +36,10 @@ export default function Resources() {
                       href={item.href}
                       target="_blank"
                       rel="noopener noreferrer"
-                      className="group text-[16px] leading-snug text-navy hover:text-sage transition-colors"
+                      className="group text-[16px] leading-snug text-navy hover:text-sage-ink transition-colors"
                     >
                       <span>{item.name}</span>{' '}
-                      <span className="ml-1 font-mono text-[12px] tracking-[0.04em] text-text/45 group-hover:text-sage transition-colors">
+                      <span className="ml-1 font-mono text-[12px] tracking-[0.04em] text-text/65 group-hover:text-sage-ink transition-colors">
                         {item.label} &rarr;
                       </span>
                     </a>

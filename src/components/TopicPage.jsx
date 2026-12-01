@@ -9,7 +9,7 @@ const asset = (src) => import.meta.env.BASE_URL + src.replace(/^\//, '')
 
 function Kicker({ children }) {
   return (
-    <p className="font-mono text-[13px] uppercase tracking-[0.2em] text-text/45">{children}</p>
+    <p className="font-mono text-[13px] uppercase tracking-[0.2em] text-text/65">{children}</p>
   )
 }
 
@@ -20,7 +20,7 @@ function Chip({ href, children }) {
       href={href}
       target="_blank"
       rel="noopener noreferrer"
-      className="font-mono text-[13px] uppercase tracking-[0.1em] px-3 py-1 rounded-full border border-border text-text/55 hover:text-navy hover:border-navy transition-colors"
+      className="font-mono text-[13px] uppercase tracking-[0.1em] px-3 py-1 rounded-full border border-border text-text/65 hover:text-navy hover:border-navy transition-colors"
     >
       {children}
     </a>
@@ -43,7 +43,7 @@ export default function TopicPage({ topic }) {
           </a>
           <a
             href="/#projects"
-            className="font-mono text-[13px] uppercase tracking-[0.1em] text-text/60 hover:text-navy transition-colors"
+            className="font-mono text-[13px] uppercase tracking-[0.1em] text-text/65 hover:text-navy transition-colors"
           >
             All research &rarr;
           </a>
@@ -68,7 +68,7 @@ export default function TopicPage({ topic }) {
               className="w-full rounded-xl border border-border"
             />
             {project.imageCredit && (
-              <figcaption className="mt-2 text-[14px] italic text-text/45">
+              <figcaption className="mt-2 text-[14px] italic text-text/65">
                 Image credit: {project.imageCredit}
               </figcaption>
             )}
@@ -99,10 +99,10 @@ export default function TopicPage({ topic }) {
                     href={r.href}
                     target="_blank"
                     rel="noopener noreferrer"
-                    className="group flex items-baseline justify-between gap-4 py-3.5 text-[18px] text-navy hover:text-sage transition-colors"
+                    className="group flex items-baseline justify-between gap-4 py-3.5 text-[18px] text-navy hover:text-sage-ink transition-colors"
                   >
                     <span className="shrink-0">{r.label}</span>
-                    <span className="min-w-0 truncate font-mono text-[13px] text-text/40 group-hover:text-sage transition-colors">
+                    <span className="min-w-0 truncate font-mono text-[13px] text-text/65 group-hover:text-sage-ink transition-colors">
                       {new URL(r.href).hostname.replace(/^www\./, '')} &rarr;
                     </span>
                   </a>
@@ -120,13 +120,13 @@ export default function TopicPage({ topic }) {
             <div className="mt-4 space-y-8">
               {papers.map((pub) => (
                 <article key={pub.id}>
-                  <p className="font-mono text-[13px] tracking-[0.04em] text-text/45">
+                  <p className="font-mono text-[13px] tracking-[0.04em] text-text/65">
                     {pub.journal} &middot; {pub.year}
                   </p>
                   <h3 className="mt-1 font-display text-[23px] font-semibold text-navy leading-snug">
                     {pub.title}
                   </h3>
-                  <p className="mt-1.5 text-[16px] text-text/55">{pub.authors}</p>
+                  <p className="mt-1.5 text-[16px] text-text/65">{pub.authors}</p>
                   <div className="mt-3 flex flex-wrap gap-2">
                     <Chip href={pub.link}>Link</Chip>
                     <Chip href={pub.pdf}>PDF</Chip>
@@ -165,7 +165,7 @@ export default function TopicPage({ topic }) {
             Questions about {topic.title}, or interested in working together? Write to{' '}
             <a
               href={`mailto:${org.email}`}
-              className="text-navy underline underline-offset-2 hover:text-sage transition-colors"
+              className="text-navy underline underline-offset-2 hover:text-sage-ink transition-colors"
             >
               {org.email}
             </a>

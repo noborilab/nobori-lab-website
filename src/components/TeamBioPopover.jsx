@@ -34,7 +34,7 @@ function BioContent({ member, bio, onClose, titleId }) {
             {member.name}
           </h3>
           {member.role && (
-            <p className="mt-0.5 font-mono text-[10px] uppercase tracking-[0.15em] text-sage">
+            <p className="mt-0.5 font-mono text-[10px] uppercase tracking-[0.15em] text-sage-ink">
               {member.role}
             </p>
           )}
@@ -43,7 +43,7 @@ function BioContent({ member, bio, onClose, titleId }) {
           type="button"
           onClick={() => onClose('button')}
           aria-label={`Close ${member.name}'s bio`}
-          className="-mr-1 -mt-1 shrink-0 w-8 h-8 flex items-center justify-center rounded-full text-navy/40 hover:text-coral hover:bg-navy/[0.04] transition-colors"
+          className="-mr-1 -mt-1 shrink-0 w-8 h-8 flex items-center justify-center rounded-full text-navy/40 hover:text-coral-ink hover:bg-navy/[0.04] transition-colors"
         >
           <span aria-hidden="true" className="text-[22px] leading-none">&times;</span>
         </button>
@@ -65,7 +65,7 @@ function BioContent({ member, bio, onClose, titleId }) {
           bio.qa.map((item, i) => (
             <div key={`q-${i}`} className="mt-5 first:mt-0">
               {item.q && (
-                <p className="font-mono text-[11px] uppercase tracking-[0.12em] text-sage">
+                <p className="font-mono text-[11px] uppercase tracking-[0.12em] text-sage-ink">
                   {item.q}
                 </p>
               )}
@@ -83,7 +83,7 @@ function BioContent({ member, bio, onClose, titleId }) {
               href={link.url}
               target="_blank"
               rel="noopener noreferrer"
-              className="inline-flex items-center gap-1 font-mono text-[11.5px] uppercase tracking-[0.1em] text-sage transition-colors hover:text-coral focus-visible:text-coral"
+              className="inline-flex items-center gap-1 font-mono text-[11.5px] uppercase tracking-[0.1em] text-sage-ink transition-colors hover:text-coral-ink focus-visible:text-coral-ink"
             >
               {link.label}
               <span aria-hidden="true" className="text-[13px] leading-none">&#8599;</span>

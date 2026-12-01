@@ -11,8 +11,8 @@ const dotColors = {
 }
 
 const tagStyles = {
-  coral: { background: 'rgba(200,90,58,0.07)', color: '#C85A3A' },
-  sage: { background: 'rgba(107,143,107,0.07)', color: '#6B8F6B' },
+  coral: { background: 'rgba(200,90,58,0.07)', color: '#B14A2C' },
+  sage: { background: 'rgba(107,143,107,0.07)', color: '#4C6E4C' },
   navy: { background: 'rgba(46,58,92,0.07)', color: '#2E3A5C' },
 }
 
@@ -93,7 +93,7 @@ export default function News() {
                   className={`font-mono text-[13px] tracking-[0.1em] px-3 py-1 rounded-full border transition-all duration-200 ${
                     isActive
                       ? 'bg-navy text-white border-navy'
-                      : 'bg-transparent text-text/40 border-border hover:text-navy hover:border-navy/30'
+                      : 'bg-transparent text-text/65 border-border hover:text-navy hover:border-navy/30'
                   }`}
                 >
                   {label}
@@ -105,7 +105,7 @@ export default function News() {
           {/* Search box */}
           <div className="relative ml-auto">
             <svg
-              className="absolute left-3 top-1/2 -translate-y-1/2 w-4 h-4 text-text/40"
+              className="absolute left-3 top-1/2 -translate-y-1/2 w-4 h-4 text-text/65"
               fill="none"
               stroke="currentColor"
               strokeWidth="1.5"
@@ -118,14 +118,14 @@ export default function News() {
               value={search}
               onChange={(e) => setSearch(e.target.value)}
               placeholder="Search news..."
-              className="font-mono text-[13px] tracking-[0.05em] pl-9 pr-3 py-1.5 rounded-full border border-border bg-transparent text-text/70 placeholder:text-text/25 focus:outline-none focus:border-navy/30 transition-colors w-[180px]"
+              className="font-mono text-[13px] tracking-[0.05em] pl-9 pr-3 py-1.5 rounded-full border border-border bg-transparent text-text/70 placeholder:text-text/50 focus:outline-none focus:border-navy/30 transition-colors w-[180px]"
             />
           </div>
         </motion.div>
 
         {/* Result count when filtered */}
         {isFiltered && (
-          <p className="font-mono text-[13px] text-text/40 mb-6">
+          <p className="font-mono text-[13px] text-text/65 mb-6">
             {filtered.length} {filtered.length === 1 ? 'item' : 'items'}
           </p>
         )}
@@ -137,7 +137,7 @@ export default function News() {
             animate={{ opacity: 1 }}
             className="py-16 text-center"
           >
-            <p className="font-display text-[22px] italic text-text/40">
+            <p className="font-display text-[22px] italic text-text/65">
               No matching news
             </p>
           </motion.div>
@@ -158,7 +158,7 @@ export default function News() {
               >
                 {/* Left column: date */}
                 <div className="w-[100px] shrink-0 text-right pt-5">
-                  <p className="font-display text-[17px] italic text-text/45">
+                  <p className="font-display text-[17px] italic text-text/65">
                     {item.date}
                   </p>
                 </div>
@@ -201,7 +201,7 @@ export default function News() {
                     className="w-2.5 h-2.5 rounded-full shrink-0"
                     style={{ backgroundColor: dotColors[item.color] }}
                   />
-                  <p className="font-display text-[16px] italic text-text/45">
+                  <p className="font-display text-[16px] italic text-text/65">
                     {item.date}
                   </p>
                 </div>
@@ -217,7 +217,7 @@ export default function News() {
           <div className="mt-10 text-center">
             <button
               onClick={() => setExpanded(!expanded)}
-              className="font-mono text-[14px] uppercase tracking-[0.15em] text-text/40 hover:text-navy transition-colors"
+              className="font-mono text-[14px] uppercase tracking-[0.15em] text-text/65 hover:text-navy transition-colors"
             >
               {expanded ? 'Show less' : 'Show more'}
             </button>
@@ -260,7 +260,7 @@ function NewsCard({ item, className = '' }) {
     <>
       <CardBody item={item} />
       {item.link && (
-        <p className="mt-3 font-mono text-[13px] uppercase tracking-[0.12em] text-text/30 group-hover:text-navy transition-colors">
+        <p className="mt-3 font-mono text-[13px] uppercase tracking-[0.12em] text-text/65 group-hover:text-navy transition-colors">
           Read &rarr;
         </p>
       )}
@@ -315,7 +315,7 @@ function PhotoNewsCard({ item, cardClass }) {
               href={item.link}
               target="_blank"
               rel="noopener noreferrer"
-              className="inline-block mt-3 font-mono text-[13px] uppercase tracking-[0.12em] text-text/30 hover:text-navy transition-colors"
+              className="inline-block mt-3 font-mono text-[13px] uppercase tracking-[0.12em] text-text/65 hover:text-navy transition-colors"
             >
               Read &rarr;
             </a>
@@ -364,7 +364,7 @@ function PhotoNewsCard({ item, cardClass }) {
                 className="rounded-lg w-auto max-w-full max-h-[340px] shadow-[0_2px_8px_rgba(0,0,0,0.08)]"
               />
               {item.imageCaption && (
-                <p className="mt-2 text-[15px] text-text/40 italic">
+                <p className="mt-2 text-[15px] text-text/65 italic">
                   {item.imageCaption}
                 </p>
               )}

@@ -50,7 +50,7 @@ function LinkChip({ href, children }) {
       href={href}
       target="_blank"
       rel="noopener noreferrer"
-      className="font-mono text-[13px] uppercase tracking-[0.1em] px-3 py-1 rounded-full border border-border text-text/50 hover:text-navy hover:border-navy transition-colors"
+      className="font-mono text-[13px] uppercase tracking-[0.1em] px-3 py-1 rounded-full border border-border text-text/65 hover:text-navy hover:border-navy transition-colors"
     >
       {children}
     </a>
@@ -67,7 +67,7 @@ function JournalName({ journal, journalNote }) {
         {journal}
       </span>
       {journalNote && (
-        <span className="text-[15px] text-text/40 ml-1">{journalNote}</span>
+        <span className="text-[15px] text-text/65 ml-1">{journalNote}</span>
       )}
     </span>
   )
@@ -121,14 +121,14 @@ function TweetEmbed({ url }) {
             className="w-5 h-5 border-2 border-text/15 border-t-navy/50 rounded-full"
             style={{ animation: 'spin 0.8s linear infinite' }}
           />
-          <span className="text-[14px] text-text/40">Loading tweet...</span>
+          <span className="text-[14px] text-text/65">Loading tweet...</span>
           <style>{`@keyframes spin { to { transform: rotate(360deg); } }`}</style>
         </div>
       )}
       <div ref={containerRef} style={{ display: status === 'loaded' ? 'block' : 'none' }} />
       {status === 'failed' && (
         <div className="py-4">
-          <p className="text-[14px] text-text/40">
+          <p className="text-[14px] text-text/65">
             Could not load tweet.{' '}
             <a
               href={url}
@@ -312,14 +312,14 @@ function SelectedCard({ pub }) {
         <div className="p-5 flex-1" style={{ minWidth: 0 }}>
           <div className="flex items-center gap-2 mb-2">
             <JournalName journal={pub.journal} journalNote={pub.journalNote} />
-            <span className="font-mono text-[14px] text-text/40">{pub.year}</span>
+            <span className="font-mono text-[14px] text-text/65">{pub.year}</span>
           </div>
 
           <h3 className="font-display text-[24px] font-semibold text-navy leading-snug">
             {pub.title}
           </h3>
 
-          <p className="mt-1.5 text-[16px] text-text/55">{pub.authors}</p>
+          <p className="mt-1.5 text-[16px] text-text/65">{pub.authors}</p>
 
           {/* Link chips */}
           <div className="mt-3 flex flex-wrap items-center gap-2">
@@ -369,7 +369,7 @@ function SelectedCard({ pub }) {
             <div className="mt-4 md:hidden">
               <button
                 onClick={() => setShowThread(!showThread)}
-                className={`font-mono uppercase tracking-[0.1em] hover:text-navy transition-colors ${showThread ? 'text-[12px] text-text/25' : 'text-[13px] text-text/35'}`}
+                className={`font-mono uppercase tracking-[0.1em] hover:text-navy transition-colors text-[13px] text-text/65`}
               >
                 {showThread ? 'Hide thread \u25B4' : 'View thread \u25BE'}
               </button>
@@ -381,7 +381,7 @@ function SelectedCard({ pub }) {
       {/* Highlights / media — full width below image+info row */}
       {pub.highlights && pub.highlights.length > 0 && (
         <div className="border-t border-border mx-5 mb-4 pt-3 pl-3 border-l-2 border-l-border space-y-1">
-          <span className="font-mono text-[11px] uppercase tracking-[0.12em] text-text/40">Highlighted in</span>
+          <span className="font-mono text-[11px] uppercase tracking-[0.12em] text-text/65">Highlighted in</span>
           {pub.highlights.map((h, i) =>
             h.href ? (
               <a
@@ -389,12 +389,12 @@ function SelectedCard({ pub }) {
                 href={h.href}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="block text-[15px] text-text/55 hover:text-navy transition-colors"
+                className="block text-[15px] text-text/65 hover:text-navy transition-colors"
               >
                 {h.text}
               </a>
             ) : (
-              <p key={i} className="text-[15px] text-text/55">
+              <p key={i} className="text-[15px] text-text/65">
                 {h.text}
               </p>
             ),
@@ -445,7 +445,7 @@ function CompactRow({ pub }) {
       className="py-3.5 border-t border-border first:border-t-0"
     >
       <div className="flex flex-col md:flex-row md:items-baseline gap-1 md:gap-4">
-        <span className="font-mono text-[15px] text-text/40 shrink-0 w-9">
+        <span className="font-mono text-[15px] text-text/65 shrink-0 w-9">
           {pub.year}
         </span>
         <div className="flex-1 min-w-0">
@@ -456,13 +456,13 @@ function CompactRow({ pub }) {
         <JournalName journal={pub.journal} journalNote={pub.journalNote} />
       </div>
       <div className="md:pl-[52px] mt-1 flex items-center gap-3">
-        <span className="text-[15px] text-text/55 truncate">{pub.authors}</span>
+        <span className="text-[15px] text-text/65 truncate">{pub.authors}</span>
         {pub.link && (
           <a
             href={pub.link}
             target="_blank"
             rel="noopener noreferrer"
-            className="inline-flex items-center gap-1 font-mono text-[13px] uppercase tracking-[0.1em] px-2.5 py-0.5 rounded-full border border-border text-text/45 hover:text-navy hover:border-navy transition-colors shrink-0"
+            className="inline-flex items-center gap-1 font-mono text-[13px] uppercase tracking-[0.1em] px-2.5 py-0.5 rounded-full border border-border text-text/65 hover:text-navy hover:border-navy transition-colors shrink-0"
           >
             Link
             <svg className="w-3 h-3" viewBox="0 0 12 12" fill="none" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round"><path d="M3.5 8.5L8.5 3.5M8.5 3.5H4.5M8.5 3.5V7.5"/></svg>
@@ -538,7 +538,7 @@ export default function Publications() {
                 className={`font-mono text-[14px] uppercase tracking-[0.12em] pb-1 transition-all whitespace-nowrap ${
                   activeTab === tab.key
                     ? 'text-navy border-b-2 border-navy'
-                    : 'text-text/40 hover:text-text/55'
+                    : 'text-text/65 hover:text-navy'
                 }`}
               >
                 {tab.label}

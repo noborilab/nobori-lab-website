@@ -106,7 +106,7 @@ function VideoCard({ v, className = '' }) {
           {v.title}
         </p>
         {v.venue && (
-          <p className="mt-1.5 font-mono text-[14px] text-text/40">
+          <p className="mt-1.5 font-mono text-[14px] text-text/65">
             {v.venue}
           </p>
         )}
@@ -129,7 +129,7 @@ function PodcastCard({ ep, className = '' }) {
             <path strokeLinecap="round" strokeLinejoin="round" d="M19.114 5.636a9 9 0 010 12.728M16.463 8.288a5.25 5.25 0 010 7.424M6.75 17.032l.884.884a1.5 1.5 0 002.33-.234l.27-.405a1.5 1.5 0 00-.154-1.82L6.75 12.132v4.9zm0 0V12.132m10.5 4.9l-.884.884a1.5 1.5 0 01-2.33-.234l-.27-.405a1.5 1.5 0 01.154-1.82l3.33-3.325v4.9zm0 0V12.132" />
           </svg>
         </div>
-        <span className="absolute bottom-2 right-3 font-mono text-[11px] uppercase tracking-[0.1em] text-text/30">
+        <span className="absolute bottom-2 right-3 font-mono text-[11px] uppercase tracking-[0.1em] text-text/65">
           {ep.note}
         </span>
       </div>
@@ -137,7 +137,7 @@ function PodcastCard({ ep, className = '' }) {
         <p className="font-display text-[19px] font-medium text-navy leading-snug line-clamp-2">
           {ep.title}
         </p>
-        <p className="mt-1.5 font-mono text-[14px] text-text/40">
+        <p className="mt-1.5 font-mono text-[14px] text-text/65">
           {ep.show}
         </p>
       </div>
@@ -164,7 +164,7 @@ export default function OnlineTalks() {
           <TypewriterLabel text="Online Talks" />
           <button
             onClick={() => setViewAll(!viewAll)}
-            className="font-mono text-[13px] uppercase tracking-[0.1em] px-4 py-1.5 rounded-full border border-border text-text/40 hover:text-navy hover:border-navy/40 transition-all"
+            className="font-mono text-[13px] uppercase tracking-[0.1em] px-4 py-1.5 rounded-full border border-border text-text/65 hover:text-navy hover:border-navy/40 transition-all"
           >
             {viewAll ? 'Collapse' : 'View All'}
           </button>
@@ -230,7 +230,7 @@ export default function OnlineTalks() {
                 className={`hidden md:flex absolute left-0 top-1/2 -translate-y-1/2 -translate-x-3 w-9 h-9 rounded-full bg-bg border border-border shadow-sm items-center justify-center hover:border-navy/40 hover:text-navy transition-all ${canScrollLeft ? 'opacity-100' : 'opacity-0 pointer-events-none'}`}
                 aria-label="Scroll left"
               >
-                <svg className="w-4 h-4 text-text/40" fill="none" stroke="currentColor" strokeWidth="2" viewBox="0 0 24 24">
+                <svg className="w-4 h-4 text-text/65" fill="none" stroke="currentColor" strokeWidth="2" viewBox="0 0 24 24">
                   <path strokeLinecap="round" strokeLinejoin="round" d="M15 19l-7-7 7-7" />
                 </svg>
               </button>
@@ -240,7 +240,7 @@ export default function OnlineTalks() {
                 className={`hidden md:flex absolute right-0 top-1/2 -translate-y-1/2 translate-x-3 w-9 h-9 rounded-full bg-bg border border-border shadow-sm items-center justify-center hover:border-navy/40 hover:text-navy transition-all ${canScrollRight ? 'opacity-100' : 'opacity-0 pointer-events-none'}`}
                 aria-label="Scroll right"
               >
-                <svg className="w-4 h-4 text-text/40" fill="none" stroke="currentColor" strokeWidth="2" viewBox="0 0 24 24">
+                <svg className="w-4 h-4 text-text/65" fill="none" stroke="currentColor" strokeWidth="2" viewBox="0 0 24 24">
                   <path strokeLinecap="round" strokeLinejoin="round" d="M9 5l7 7-7 7" />
                 </svg>
               </button>

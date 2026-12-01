@@ -90,7 +90,7 @@ export default function Navbar() {
                 href={link.href}
                 aria-current={isActive ? 'location' : undefined}
                 className={`relative font-mono text-[12px] xl:text-[13px] uppercase tracking-[0.1em] transition-colors duration-200 whitespace-nowrap pb-1 ${
-                  isActive ? 'text-navy' : 'text-text/60 hover:text-navy'
+                  isActive ? 'text-navy' : 'text-text/65 hover:text-navy'
                 }`}
               >
                 {link.label}
@@ -111,10 +111,10 @@ export default function Navbar() {
             onClick={openSearch}
             aria-label="Search the site"
             title="Search (⌘K or /)"
-            className="flex items-center gap-1.5 rounded-full p-1.5 text-text/50 hover:text-navy hover:bg-navy/5 transition-colors"
+            className="flex items-center gap-1.5 rounded-full p-1.5 text-text/65 hover:text-navy hover:bg-navy/5 transition-colors"
           >
             <SearchIcon />
-            <kbd className="hidden xl:inline font-mono text-[11px] tracking-[0.05em] text-text/40">⌘K</kbd>
+            <kbd className="hidden xl:inline font-mono text-[11px] tracking-[0.05em] text-text/65">⌘K</kbd>
           </button>
           {(recruiting.active || expressionsOfInterest.active) && (
             <a

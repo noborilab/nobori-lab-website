@@ -54,7 +54,7 @@ function ResourcePill({ href, children }) {
       href={href}
       target="_blank"
       rel="noopener noreferrer"
-      className="inline-block font-mono text-[14px] tracking-[0.05em] px-3 py-1 rounded-full border border-border text-text/50 hover:text-navy hover:border-navy hover:bg-navy/5 transition-all"
+      className="inline-block font-mono text-[14px] tracking-[0.05em] px-3 py-1 rounded-full border border-border text-text/65 hover:text-navy hover:border-navy hover:bg-navy/5 transition-all"
     >
       {children} &rarr;
     </a>
@@ -179,13 +179,13 @@ function ProjectCard({ project, index, className = '' }) {
                 href={pub.href}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="group block text-[15px] text-text/55 hover:text-navy transition-colors"
+                className="group block text-[15px] text-text/65 hover:text-navy transition-colors"
               >
                 {pub.text}
                 {pub.label && (
                   <>
                     {' '}
-                    <span className="ml-1 inline-block font-mono text-[11px] uppercase tracking-[0.08em] text-text/40 border border-border rounded px-1.5 py-px group-hover:text-navy/70 group-hover:border-navy/30 transition-colors">
+                    <span className="ml-1 inline-block font-mono text-[11px] uppercase tracking-[0.08em] text-text/65 border border-border rounded px-1.5 py-px group-hover:text-navy/70 group-hover:border-navy/30 transition-colors">
                       {pub.label}
                     </span>
                   </>
@@ -209,7 +209,7 @@ function ProjectCard({ project, index, className = '' }) {
         {topic && (
           <a
             href={topic.path}
-            className="group/more mt-5 inline-flex items-center gap-1.5 font-mono text-[13px] uppercase tracking-[0.1em] text-navy underline underline-offset-4 hover:text-sage transition-colors"
+            className="group/more mt-5 inline-flex items-center gap-1.5 font-mono text-[13px] uppercase tracking-[0.1em] text-navy underline underline-offset-4 hover:text-sage-ink transition-colors"
           >
             {topic.title}: papers, protocol and data in one page
             <span aria-hidden="true" className="inline-block transition-transform duration-300 group-hover/more:translate-x-1">&rarr;</span>

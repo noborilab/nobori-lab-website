@@ -80,13 +80,13 @@ function ExpressionsOfInterestCard() {
       id="join-eoi"
       className="mb-6 scroll-mt-24 rounded-lg border border-sage/40 bg-sage/5 p-4 md:p-5"
     >
-      <p className="font-mono text-[11px] uppercase tracking-[0.15em] text-sage">
+      <p className="font-mono text-[11px] uppercase tracking-[0.15em] text-sage-ink">
         Expressions of interest &middot; {expressionsOfInterest.code}
       </p>
       <h4 className="mt-1.5 font-display text-[21px] font-semibold text-navy leading-snug">
         {expressionsOfInterest.title}
       </h4>
-      <p className="mt-2 text-[16px] text-text/60 leading-relaxed">
+      <p className="mt-2 text-[16px] text-text/65 leading-relaxed">
         We welcome inquiries from people at any career stage with strong
         foundations in regulatory genomics or machine learning and fluency
         with agentic coding tools. No plant background is required.
@@ -96,7 +96,7 @@ function ExpressionsOfInterestCard() {
         onClick={() => setOpen(!open)}
         aria-expanded={open}
         aria-controls="join-eoi-details"
-        className="mt-3 inline-flex items-center gap-1.5 font-mono text-[13px] uppercase tracking-[0.1em] text-navy underline underline-offset-4 hover:text-sage transition-colors"
+        className="mt-3 inline-flex items-center gap-1.5 font-mono text-[13px] uppercase tracking-[0.1em] text-navy underline underline-offset-4 hover:text-sage-ink transition-colors"
       >
         {open ? 'Hide details' : 'Read the full details'}
         <span
@@ -116,7 +116,7 @@ function ExpressionsOfInterestCard() {
             transition={{ duration: reduced ? 0 : 0.35, ease: 'easeOut' }}
             className="overflow-hidden"
           >
-            <div className="pt-4 space-y-3 text-[16px] text-text/60 leading-relaxed">
+            <div className="pt-4 space-y-3 text-[16px] text-text/65 leading-relaxed">
               <p>
                 We are building predictive models to understand how gene
                 regulation shapes plant immune cell states. You&rsquo;ll work
@@ -139,11 +139,11 @@ function ExpressionsOfInterestCard() {
                 Please{' '}
                 <a
                   href="mailto:tatsuya.nobori@tsl.ac.uk?subject=REGGEN-2026%20%E2%80%93%20%5BYour%20name%5D"
-                  className="text-navy underline underline-offset-2 hover:text-sage transition-colors"
+                  className="text-navy underline underline-offset-2 hover:text-sage-ink transition-colors"
                 >
                   email Tatsuya
                 </a>{' '}
-                your <span className="text-sage font-medium">CV</span> with the
+                your <span className="text-sage-ink font-medium">CV</span> with the
                 subject line{' '}
                 <span className="font-mono text-[14px] text-navy whitespace-nowrap">
                   REGGEN-2026 &ndash; [Your name]
@@ -168,7 +168,7 @@ function ExpressionsOfInterestCard() {
                   availability.
                 </li>
               </ul>
-              <p className="text-[14px] text-text/50 italic">
+              <p className="text-[14px] text-text/65 italic">
                 A formal research proposal is not needed. Inquiries that do not
                 follow these instructions may not be considered.
               </p>
@@ -208,7 +208,7 @@ function MemberCard({ member, hasBio = false }) {
         {member.name}
       </h3>
       {member.role && (
-        <p className="mt-0.5 font-mono text-[11px] uppercase tracking-[0.15em] text-sage">
+        <p className="mt-0.5 font-mono text-[11px] uppercase tracking-[0.15em] text-sage-ink">
           {member.role}
         </p>
       )}
@@ -674,7 +674,7 @@ export default function Team() {
             href="https://www.tsl.ac.uk/our-work/scientific-groups/tatsuya-nobori-group"
             target="_blank"
             rel="noopener noreferrer"
-            className="inline-flex items-center gap-2 font-mono text-sm uppercase tracking-[0.15em] text-navy hover:text-coral transition-colors"
+            className="inline-flex items-center gap-2 font-mono text-sm uppercase tracking-[0.15em] text-navy hover:text-coral-ink transition-colors"
           >
             Visit our group page &rarr;
           </a>
@@ -799,7 +799,7 @@ export default function Team() {
                       {member?.name}
                     </div>
                     {member?.role && (
-                      <div style={{ fontFamily: 'monospace', fontSize: 11, textTransform: 'uppercase', letterSpacing: '0.15em', color: '#6B8F6B', marginTop: 2 }}>
+                      <div style={{ fontFamily: 'monospace', fontSize: 11, textTransform: 'uppercase', letterSpacing: '0.15em', color: '#4C6E4C', marginTop: 2 }}>
                         {member.role}
                       </div>
                     )}
@@ -973,7 +973,7 @@ export default function Team() {
                       </div>
                       <h3 className="mt-2.5 font-display text-[19px] font-semibold text-navy leading-tight">{member.name}</h3>
                       {member.role && (
-                        <p className="mt-0.5 font-mono text-[11px] uppercase tracking-[0.15em] text-sage">{member.role}</p>
+                        <p className="mt-0.5 font-mono text-[11px] uppercase tracking-[0.15em] text-sage-ink">{member.role}</p>
                       )}
                     </div>
                   ) : hasBio ? (
@@ -1014,26 +1014,26 @@ export default function Team() {
           </h3>
           {recruiting.active && (
             <div className="mb-6 rounded-lg border border-coral/30 bg-coral/5 p-4 md:p-5">
-              <p className="font-mono text-[11px] uppercase tracking-[0.15em] text-coral">
+              <p className="font-mono text-[11px] uppercase tracking-[0.15em] text-coral-ink">
                 Open position &middot; {recruiting.reference}
               </p>
               <h4 className="mt-1.5 font-display text-[21px] font-semibold text-navy leading-snug">
                 {recruiting.title}, {recruiting.group}
               </h4>
-              <p className="mt-2 text-[16px] text-text/60 leading-relaxed">{recruiting.summary}</p>
-              <p className="mt-2 font-mono text-[12px] text-text/50">
+              <p className="mt-2 text-[16px] text-text/65 leading-relaxed">{recruiting.summary}</p>
+              <p className="mt-2 font-mono text-[12px] text-text/65">
                 {recruiting.salary} &middot; {recruiting.contract} &middot; {recruiting.deadline}
               </p>
               <a
                 href={recruiting.url}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="mt-3 inline-flex items-center gap-1.5 font-mono text-[13px] uppercase tracking-[0.1em] text-navy underline underline-offset-4 hover:text-coral transition-colors"
+                className="mt-3 inline-flex items-center gap-1.5 font-mono text-[13px] uppercase tracking-[0.1em] text-navy underline underline-offset-4 hover:text-coral-ink transition-colors"
               >
                 View advert &amp; apply at TSL <span aria-hidden="true">&rarr;</span>
                 <span className="sr-only">(opens in new tab)</span>
               </a>
-              <p className="mt-3 text-[14px] text-text/50 italic">
+              <p className="mt-3 text-[14px] text-text/65 italic">
                 Applications for this position are accepted through the TSL website
                 only. Please do not apply by email.
               </p>
@@ -1041,24 +1041,24 @@ export default function Team() {
           )}
           {expressionsOfInterest.active && <ExpressionsOfInterestCard />}
           {(recruiting.active || expressionsOfInterest.active) && (
-            <p className="font-mono text-[11px] uppercase tracking-[0.15em] text-sage mb-2">
+            <p className="font-mono text-[11px] uppercase tracking-[0.15em] text-sage-ink mb-2">
               Other opportunities
             </p>
           )}
-          <p className="text-[17px] text-text/60 leading-relaxed">
+          <p className="text-[17px] text-text/65 leading-relaxed">
             {recruiting.active || expressionsOfInterest.active
               ? 'Interested in joining the lab in another capacity, such as a PhD, predoc, or future postdoc project? Please '
               : 'If you are interested in joining our lab, please '}
             <a
               href="mailto:tatsuya.nobori@tsl.ac.uk"
-              className="text-navy underline underline-offset-2 hover:text-coral transition-colors"
+              className="text-navy underline underline-offset-2 hover:text-coral-ink transition-colors"
             >
               email Tatsuya
             </a>{' '}
-            your <span className="text-sage font-medium">CV</span> along with a{' '}
-            <span className="text-sage font-medium">cover letter</span> that includes:
+            your <span className="text-sage-ink font-medium">CV</span> along with a{' '}
+            <span className="text-sage-ink font-medium">cover letter</span> that includes:
           </p>
-          <ul className="mt-4 space-y-2 text-[17px] text-text/60 leading-relaxed pl-5">
+          <ul className="mt-4 space-y-2 text-[17px] text-text/65 leading-relaxed pl-5">
             <li className="list-disc">Your research experience so far</li>
             <li className="list-disc">(for PD/PhD) your intended research focus</li>
             <li className="list-disc">Why you are interested in joining us at TSL</li>
@@ -1075,16 +1075,16 @@ export default function Team() {
             transition={{ duration: 0.5, delay: 0.2 }}
             className="mt-16"
           >
-            <h3 className="font-mono text-[13px] uppercase tracking-[0.2em] text-text/30 mb-4">
+            <h3 className="font-mono text-[13px] uppercase tracking-[0.2em] text-text/65 mb-4">
               Alumni
             </h3>
             <div className="space-y-2">
               {alumni.map((alum, i) => (
                 <div key={i} className="flex flex-wrap gap-x-3 gap-y-0.5 text-[16px]">
                   <span className="text-navy font-medium">{alum.name}</span>
-                  <span className="text-text/35">{alum.period}</span>
+                  <span className="text-text/65">{alum.period}</span>
                   {alum.current && (
-                    <span className="text-text/45">&rarr; {alum.current}</span>
+                    <span className="text-text/65">&rarr; {alum.current}</span>
                   )}
                 </div>
               ))}

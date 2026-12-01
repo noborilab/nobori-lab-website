@@ -2,9 +2,9 @@ import { motion } from 'framer-motion'
 import { researchAreas } from '../data/research'
 
 const colorMap = {
-  sage: 'text-sage',
+  sage: 'text-sage-ink',
   navy: 'text-navy',
-  coral: 'text-coral',
+  coral: 'text-coral-ink',
 }
 
 export default function Research() {
@@ -20,7 +20,7 @@ export default function Research() {
           className="flex items-center gap-4 mb-6"
         >
           <div className="w-8 h-px bg-text/25" />
-          <p className="font-mono text-sm uppercase tracking-[0.2em] text-text/40">
+          <p className="font-mono text-sm uppercase tracking-[0.2em] text-text/65">
             Research Focus
           </p>
         </motion.div>
@@ -42,7 +42,7 @@ export default function Research() {
           whileInView={{ opacity: 1, y: 0 }}
           viewport={{ once: true, margin: '-80px' }}
           transition={{ duration: 0.6, delay: 0.2 }}
-          className="mt-6 text-[19px] text-text/60 leading-relaxed max-w-3xl"
+          className="mt-6 text-[19px] text-text/65 leading-relaxed max-w-3xl"
         >
           Our lab investigates how plant and microbial cells communicate at the
           molecular level. By integrating single-cell genomics, spatial
@@ -71,7 +71,7 @@ export default function Research() {
                 <h3 className="font-display text-3xl font-semibold text-navy">
                   {area.title}
                 </h3>
-                <p className="mt-2 text-[19px] text-text/60 leading-relaxed">
+                <p className="mt-2 text-[19px] text-text/65 leading-relaxed">
                   {area.description}
                 </p>
               </div>

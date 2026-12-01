@@ -10,7 +10,7 @@ function DownloadPill({ item, file }) {
       href={asset(file.src)}
       download={file.filename}
       aria-label={`Download ${item.title} as ${file.format.toUpperCase()}`}
-      className="inline-flex items-center gap-1.5 rounded-full border border-border px-3 py-1 font-mono text-[12px] uppercase tracking-[0.1em] text-text/50 hover:text-navy hover:border-navy/40 hover:bg-navy/5 transition-colors"
+      className="inline-flex items-center gap-1.5 rounded-full border border-border px-3 py-1 font-mono text-[12px] uppercase tracking-[0.1em] text-text/65 hover:text-navy hover:border-navy/40 hover:bg-navy/5 transition-colors"
     >
       <svg
         className="w-3.5 h-3.5"
@@ -54,7 +54,7 @@ function ArtCard({ item, i }) {
           decoding="async"
           className="w-full h-full object-contain p-5 group-hover:scale-[1.03] transition-transform duration-300"
         />
-        <span className="absolute bottom-2 right-3 font-mono text-[11px] uppercase tracking-[0.1em] text-text/30 opacity-0 group-hover:opacity-100 transition-opacity">
+        <span className="absolute bottom-2 right-3 font-mono text-[11px] uppercase tracking-[0.1em] text-text/65 opacity-0 group-hover:opacity-100 transition-opacity">
           View full size
         </span>
       </a>
@@ -63,7 +63,7 @@ function ArtCard({ item, i }) {
           {item.title}
         </p>
         {item.description && (
-          <p className="text-[14px] text-text/50 leading-relaxed">
+          <p className="text-[14px] text-text/65 leading-relaxed">
             {item.description}
           </p>
         )}
@@ -92,7 +92,7 @@ export default function SciArt() {
           transition={{ duration: 0.5 }}
           className="mt-6 mb-12 max-w-2xl"
         >
-          <p className="font-mono text-[13px] text-text/40">
+          <p className="font-mono text-[13px] text-text/65">
             More to come.
           </p>
         </motion.div>

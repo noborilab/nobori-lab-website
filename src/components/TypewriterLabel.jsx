@@ -71,7 +71,7 @@ export default function TypewriterLabel({ text, className = '', lineClassName = 
       />
 
       {/* Text with cursor */}
-      <Tag className="font-mono text-[15px] uppercase tracking-[0.2em] text-text/40 whitespace-nowrap">
+      <Tag className="font-mono text-[15px] uppercase tracking-[0.2em] text-text/65 whitespace-nowrap">
         <span className="sr-only">{text}</span>
         <span aria-hidden="true">
           <span>{text.slice(0, visibleCount)}</span>

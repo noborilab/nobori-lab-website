@@ -27,7 +27,7 @@ function MomentItem({ moment, i, total, isDesktop }) {
         className="relative flex items-start gap-10 pb-10 last:pb-0"
       >
         <div className="w-[120px] shrink-0 text-right pt-4">
-          <p className="font-display text-[17px] italic text-text/45">
+          <p className="font-display text-[17px] italic text-text/65">
             {moment.date}
           </p>
         </div>
@@ -47,7 +47,7 @@ function MomentItem({ moment, i, total, isDesktop }) {
               className="w-full"
             />
           </ParallaxImage>
-          <p className="mt-2 text-[15px] text-text/40 italic">{moment.caption}</p>
+          <p className="mt-2 text-[15px] text-text/65 italic">{moment.caption}</p>
         </div>
       </motion.div>
     )
@@ -62,7 +62,7 @@ function MomentItem({ moment, i, total, isDesktop }) {
     >
       <div className="flex items-center gap-2 mb-2">
         <div className="w-2.5 h-2.5 rounded-full shrink-0 bg-sage" />
-        <p className="font-display text-[16px] italic text-text/45">{moment.date}</p>
+        <p className="font-display text-[16px] italic text-text/65">{moment.date}</p>
       </div>
       <ParallaxImage className="rounded-lg shadow-[0_2px_8px_rgba(0,0,0,0.08)]">
         <img
@@ -72,7 +72,7 @@ function MomentItem({ moment, i, total, isDesktop }) {
           className="w-full"
         />
       </ParallaxImage>
-      <p className="mt-2 text-[15px] text-text/40 italic">{moment.caption}</p>
+      <p className="mt-2 text-[15px] text-text/65 italic">{moment.caption}</p>
     </motion.div>
   )
 }
@@ -138,7 +138,7 @@ function LabMoments() {
         <div className="mt-6 md:pl-[164px]">
           <button
             onClick={() => setShowPrevious(!showPrevious)}
-            className="font-mono text-[14px] uppercase tracking-[0.12em] text-text/35 hover:text-navy transition-colors"
+            className="font-mono text-[14px] uppercase tracking-[0.12em] text-text/65 hover:text-navy transition-colors"
           >
             {showPrevious ? 'Hide \u25B4' : 'Previous photos \u25BE'}
           </button>
@@ -162,10 +162,10 @@ function YearSection({ year, photos, defaultOpen, onOpenLightbox, startIndex, mo
         <h3 className="font-display text-[36px] font-semibold text-navy">
           {year}
         </h3>
-        <span className="font-mono text-[14px] text-text/30 group-hover:text-navy transition-colors">
+        <span className="font-mono text-[14px] text-text/65 group-hover:text-navy transition-colors">
           {photos.length} photos
         </span>
-        <span className="text-text/25 group-hover:text-navy transition-colors text-lg">
+        <span aria-hidden="true" className="text-text/65 group-hover:text-navy transition-colors text-lg">
           {open ? '\u2212' : '+'}
         </span>
       </button>
@@ -295,7 +295,7 @@ function Lightbox({ photos, index, onClose, onPrev, onNext, morphing, openedAt }
         &times;
       </button>
 
-      <span className="absolute bottom-4 font-mono text-[13px] text-white/25">
+      <span className="absolute bottom-4 font-mono text-[13px] text-white/60">
         {index + 1} / {photos.length}
       </span>
     </motion.div>

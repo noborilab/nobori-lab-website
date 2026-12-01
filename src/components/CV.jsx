@@ -25,7 +25,7 @@ function CollapsibleSection({ title, defaultOpen = true, children }) {
         <h3 className="font-display text-2xl font-semibold text-navy">
           {title}
         </h3>
-        <span className="text-text/40 group-hover:text-navy transition-colors text-xl">
+        <span className="text-text/65 group-hover:text-navy transition-colors text-xl">
           {open ? '\u2212' : '+'}
         </span>
       </button>
@@ -54,10 +54,10 @@ function YearToggle({ year, talks, defaultOpen = false }) {
         onClick={() => setOpen(!open)}
         className="flex items-center gap-2 group"
       >
-        <span className="font-display text-[19px] italic text-sage">
+        <span className="font-display text-[19px] italic text-sage-ink">
           {year}
         </span>
-        <span className="text-text/40 group-hover:text-navy transition-colors text-base">
+        <span className="text-text/65 group-hover:text-navy transition-colors text-base">
           {open ? '\u2212' : '+'}
         </span>
       </button>
@@ -117,7 +117,7 @@ export default function CV() {
               <h2 className="font-display text-3xl font-semibold text-navy">
                 Tatsuya Nobori
               </h2>
-              <p className="mt-1 text-[18px] text-text/55 leading-snug">
+              <p className="mt-1 text-[18px] text-text/65 leading-snug">
                 Group Leader,
                 <br />
                 The Sainsbury Laboratory
@@ -125,7 +125,7 @@ export default function CV() {
               <div className="mt-4 space-y-1.5">
                 <a
                   href="mailto:Tatsuya.Nobori@tsl.ac.uk"
-                  className="block font-mono text-[14px] text-text/55 hover:text-navy transition-colors"
+                  className="block font-mono text-[14px] text-text/65 hover:text-navy transition-colors"
                 >
                   Tatsuya.Nobori@tsl.ac.uk
                 </a>
@@ -133,7 +133,7 @@ export default function CV() {
                   href="https://twitter.com/nobolly"
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="block font-mono text-[14px] text-text/55 hover:text-navy transition-colors"
+                  className="block font-mono text-[14px] text-text/65 hover:text-navy transition-colors"
                 >
                   Twitter @nobolly
                 </a>
@@ -141,7 +141,7 @@ export default function CV() {
                   href="https://bsky.app/profile/tatsuyanobori.bsky.social"
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="block font-mono text-[14px] text-text/55 hover:text-navy transition-colors"
+                  className="block font-mono text-[14px] text-text/65 hover:text-navy transition-colors"
                 >
                   Bluesky @tatsuyanobori
                 </a>
@@ -151,7 +151,7 @@ export default function CV() {
                 href="https://www.the-scientist.com/living-maps-uncovering-the-spatial-biology-of-plants-73690"
                 target="_blank"
                 rel="noopener noreferrer"
-                className="group mt-4 inline-flex items-center gap-1.5 font-mono text-[13px] uppercase tracking-[0.12em] text-sage hover:text-navy transition-colors"
+                className="group mt-4 inline-flex items-center gap-1.5 font-mono text-[13px] uppercase tracking-[0.12em] text-sage-ink hover:text-navy transition-colors"
               >
                 Featured in The Scientist
                 <span className="transition-transform duration-200 group-hover:translate-x-0.5" aria-hidden="true">&rarr;</span>
@@ -170,7 +170,7 @@ export default function CV() {
                     <path strokeLinecap="round" strokeLinejoin="round" d="M3 16.5v2.25A2.25 2.25 0 0 0 5.25 21h13.5A2.25 2.25 0 0 0 21 18.75V16.5M16.5 12 12 16.5m0 0L7.5 12m4.5 4.5V3" />
                   </svg>
                   Download CV
-                  <span className="text-[11px] text-text/45">PDF</span>
+                  <span className="text-[11px] text-text/65">PDF</span>
                 </a>
               </div>
             </div>
@@ -189,7 +189,7 @@ export default function CV() {
               <div className="space-y-4">
                 {experience.map((item, i) => (
                   <div key={i} className="flex gap-4">
-                    <span className="font-display text-[18px] italic text-sage shrink-0 w-[135px]">
+                    <span className="font-display text-[18px] italic text-sage-ink shrink-0 w-[135px]">
                       {item.period}
                     </span>
                     <div>
@@ -201,10 +201,10 @@ export default function CV() {
                         {item.role}
                       </p>
                       {(item.location || item.detail) && (
-                        <p className="text-[15px] text-text/40 mt-0.5">
+                        <p className="text-[15px] text-text/65 mt-0.5">
                           {item.location}
                           {item.location && item.detail && (
-                            <span className="mx-1.5 text-text/40">&middot;</span>
+                            <span className="mx-1.5 text-text/65">&middot;</span>
                           )}
                           {item.detail}
                         </p>
@@ -220,7 +220,7 @@ export default function CV() {
               <ul className="space-y-2">
                 {awards.map((item, i) => (
                   <li key={i} className="text-[18px] text-text/70 flex gap-2">
-                    <span className="text-coral mt-0.5 shrink-0">&#9656;</span>
+                    <span className="text-coral-ink mt-0.5 shrink-0">&#9656;</span>
                     {item.href ? (
                       <a
                         href={item.href}
@@ -229,7 +229,7 @@ export default function CV() {
                         className="underline decoration-sage/30 underline-offset-2 md:no-underline md:inline-flex md:items-center md:gap-1 hover:text-navy hover:translate-x-[3px] transition-all duration-200"
                       >
                         {item.text}
-                        <svg className="hidden md:inline w-3.5 h-3.5 text-sage/50 group-hover:text-sage shrink-0" viewBox="0 0 12 12" fill="none" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round"><path d="M3.5 8.5L8.5 3.5M8.5 3.5H4.5M8.5 3.5V7.5"/></svg>
+                        <svg className="hidden md:inline w-3.5 h-3.5 text-sage-ink/50 group-hover:text-sage-ink shrink-0" viewBox="0 0 12 12" fill="none" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round"><path d="M3.5 8.5L8.5 3.5M8.5 3.5H4.5M8.5 3.5V7.5"/></svg>
                       </a>
                     ) : (
                       item.text
@@ -244,7 +244,7 @@ export default function CV() {
               <ul className="space-y-2">
                 {editorial.map((item, i) => (
                   <li key={i} className="text-[18px] text-text/70 flex gap-2">
-                    <span className="text-sage mt-0.5 shrink-0">&#9656;</span>
+                    <span className="text-sage-ink mt-0.5 shrink-0">&#9656;</span>
                     {item}
                   </li>
                 ))}
@@ -272,7 +272,7 @@ export default function CV() {
             <CollapsibleSection title="Ad Hoc Reviewer">
               <div className="space-y-3">
                 <div>
-                  <span className="font-mono text-[13px] uppercase tracking-[0.15em] text-text/40">
+                  <span className="font-mono text-[13px] uppercase tracking-[0.15em] text-text/65">
                     Grants
                   </span>
                   <p className="mt-1 text-[17px] text-text/70 leading-relaxed">
@@ -280,7 +280,7 @@ export default function CV() {
                   </p>
                 </div>
                 <div>
-                  <span className="font-mono text-[13px] uppercase tracking-[0.15em] text-text/40">
+                  <span className="font-mono text-[13px] uppercase tracking-[0.15em] text-text/65">
                     Journals
                   </span>
                   <p className="mt-1 text-[17px] text-text/70 leading-relaxed">

@@ -9,6 +9,10 @@
   --color-sage: #6B8F6B;
   --color-navy: #2E3A5C;
   --color-coral: #C85A3A;
+  /* Darker sage and coral for small text: at least 4.5:1 on both page
+     backgrounds. The lighter two stay for borders, fills, dots and focus rings. */
+  --color-sage-ink: #4C6E4C;
+  --color-coral-ink: #B14A2C;
   --color-border: #E4E2DC;
 
   --font-display: "Cormorant Garamond", serif;

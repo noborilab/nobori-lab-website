@@ -192,7 +192,7 @@ export default function CommandPalette() {
         className="palette-in w-full max-w-xl overflow-hidden rounded-xl border border-border bg-bg shadow-[0_24px_60px_-20px_rgba(46,58,92,0.45)]"
       >
         <div className="flex items-center gap-3 border-b border-border px-4">
-          <svg className="h-4 w-4 shrink-0 text-text/40" fill="none" stroke="currentColor" strokeWidth="1.8" viewBox="0 0 24 24" aria-hidden="true">
+          <svg className="h-4 w-4 shrink-0 text-text/65" fill="none" stroke="currentColor" strokeWidth="1.8" viewBox="0 0 24 24" aria-hidden="true">
             <circle cx="11" cy="11" r="7" />
             <path strokeLinecap="round" d="m20 20-3.5-3.5" />
           </svg>
@@ -211,12 +211,12 @@ export default function CommandPalette() {
             onChange={(e) => { setQuery(e.target.value); setActive(0) }}
             onKeyDown={onKeyDown}
             placeholder={`Search ${paperCount} papers, people, sections`}
-            className="h-14 w-full bg-transparent text-[18px] text-text placeholder:text-text/35 outline-none"
+            className="h-14 w-full bg-transparent text-[18px] text-text placeholder:text-text/50 outline-none"
           />
           <button
             type="button"
             onClick={close}
-            className="shrink-0 rounded border border-border px-1.5 py-0.5 font-mono text-[11px] uppercase tracking-[0.08em] text-text/45 hover:text-navy hover:border-navy/40 transition-colors"
+            className="shrink-0 rounded border border-border px-1.5 py-0.5 font-mono text-[11px] uppercase tracking-[0.08em] text-text/65 hover:text-navy hover:border-navy/40 transition-colors"
           >
             Esc
           </button>
@@ -241,30 +241,30 @@ export default function CommandPalette() {
                 i === active ? 'bg-bg-soft' : ''
               }`}
             >
-              <span className="w-[4.5rem] shrink-0 font-mono text-[11px] uppercase tracking-[0.12em] text-sage">
+              <span className="w-[4.5rem] shrink-0 font-mono text-[11px] uppercase tracking-[0.12em] text-sage-ink">
                 {item.kind}
               </span>
               <span className="min-w-0 flex-1">
                 <span className="block text-[16px] leading-snug text-navy">{item.title}</span>
                 {item.detail && (
-                  <span className="mt-0.5 block font-mono text-[12px] tracking-[0.04em] text-text/45">
+                  <span className="mt-0.5 block font-mono text-[12px] tracking-[0.04em] text-text/65">
                     {item.detail}
                   </span>
                 )}
               </span>
               {item.url && (
-                <span className="shrink-0 font-mono text-[12px] text-text/35" aria-hidden="true">&#8599;</span>
+                <span className="shrink-0 font-mono text-[12px] text-text/65" aria-hidden="true">&#8599;</span>
               )}
             </li>
           ))}
           {!results.length && (
-            <li className="px-3 py-6 text-center text-[15px] text-text/50">
+            <li className="px-3 py-6 text-center text-[15px] text-text/65">
               Nothing matches &ldquo;{query}&rdquo;. Try an author, a journal or a year.
             </li>
           )}
         </ul>
 
-        <div className="hidden sm:flex items-center gap-4 border-t border-border px-4 py-2 font-mono text-[11px] uppercase tracking-[0.1em] text-text/40">
+        <div className="hidden sm:flex items-center gap-4 border-t border-border px-4 py-2 font-mono text-[11px] uppercase tracking-[0.1em] text-text/65">
           <span>&uarr;&darr; move</span>
           <span>&crarr; open</span>
           <span className="ml-auto">Papers and resources open in a new tab</span>
