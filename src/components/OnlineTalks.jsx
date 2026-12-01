@@ -163,6 +163,8 @@ export default function OnlineTalks() {
         <div className="flex items-center justify-between mb-14">
           <TypewriterLabel text="Online Talks" />
           <button
+            type="button"
+            aria-pressed={viewAll}
             onClick={() => setViewAll(!viewAll)}
             className="font-mono text-[13px] uppercase tracking-[0.1em] px-4 py-1.5 rounded-full border border-border text-text/65 hover:text-navy hover:border-navy/40 transition-all"
           >

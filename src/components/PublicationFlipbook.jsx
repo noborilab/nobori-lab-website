@@ -221,6 +221,14 @@ export default function PublicationFlipbook({ onClose }) {
     return () => { document.body.style.overflow = prev }
   }, [])
 
+  // Focus moves into the dialog and returns to the Browse button on close
+  const closeRef = useRef(null)
+  useEffect(() => {
+    const opener = document.activeElement
+    closeRef.current?.focus({ preventScroll: true })
+    return () => opener?.focus?.({ preventScroll: true })
+  }, [])
+
   // ── Arrow / keyboard navigation ──────────────────────────────────────────────
 
   const navigate = useCallback((dir) => {
@@ -363,7 +371,7 @@ export default function PublicationFlipbook({ onClose }) {
   const canDragBwd = !flip && !isDragging && index > 0
 
   return (
-    <div style={{
+    <div role="dialog" aria-modal="true" aria-label="Browse publications" style={{
       position: 'fixed', inset: 0, zIndex: 300,
       background: 'rgba(46,58,92,0.95)',
       backdropFilter: 'blur(10px)', WebkitBackdropFilter: 'blur(10px)',
@@ -383,7 +391,7 @@ export default function PublicationFlipbook({ onClose }) {
       `}</style>
 
       {/* Close */}
-      <button onClick={onClose} aria-label="Close" style={{
+      <button ref={closeRef} type="button" onClick={onClose} aria-label="Close" style={{
         position: 'absolute', top: 16, right: 16,
         width: 40, height: 40, borderRadius: '50%',
         background: 'rgba(255,255,255,0.12)', border: 'none', cursor: 'pointer',

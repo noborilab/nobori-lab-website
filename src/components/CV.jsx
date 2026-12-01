@@ -19,7 +19,9 @@ function CollapsibleSection({ title, defaultOpen = true, children }) {
   return (
     <div className="border-t border-border pt-6">
       <button
+        type="button"
         onClick={() => setOpen(!open)}
+        aria-expanded={open}
         className="w-full flex items-center justify-between group"
       >
         <h3 className="font-display text-2xl font-semibold text-navy">
@@ -51,7 +53,9 @@ function YearToggle({ year, talks, defaultOpen = false }) {
   return (
     <div>
       <button
+        type="button"
         onClick={() => setOpen(!open)}
+        aria-expanded={open}
         className="flex items-center gap-2 group"
       >
         <span className="font-display text-[19px] italic text-sage-ink">

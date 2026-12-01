@@ -137,6 +137,8 @@ function LabMoments() {
       {older.length > 0 && (
         <div className="mt-6 md:pl-[164px]">
           <button
+            type="button"
+            aria-expanded={showPrevious}
             onClick={() => setShowPrevious(!showPrevious)}
             className="font-mono text-[14px] uppercase tracking-[0.12em] text-text/65 hover:text-navy transition-colors"
           >
@@ -156,7 +158,9 @@ function YearSection({ year, photos, defaultOpen, onOpenLightbox, startIndex, mo
   return (
     <div>
       <button
+        type="button"
         onClick={() => setOpen(!open)}
+        aria-expanded={open}
         className="flex items-center gap-3 group mb-4"
       >
         <h3 className="font-display text-[36px] font-semibold text-navy">

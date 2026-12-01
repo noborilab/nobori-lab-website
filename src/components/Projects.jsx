@@ -151,6 +151,8 @@ function ProjectCard({ project, index, className = '' }) {
                 {preview}
                 {hasMore && (
                   <button
+                    type="button"
+                    aria-expanded={false}
                     onClick={() => setOpen(true)}
                     className="ml-1 text-navy/50 hover:text-navy transition-colors"
                   >
@@ -162,6 +164,8 @@ function ProjectCard({ project, index, className = '' }) {
           </AnimatePresence>
           {open && hasMore && (
             <button
+              type="button"
+              aria-expanded={true}
               onClick={() => setOpen(false)}
               className="mt-1 text-[14px] text-navy/40 hover:text-navy transition-colors"
             >

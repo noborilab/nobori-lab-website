@@ -167,6 +167,15 @@ function ExpandIcon() {
 // `morphing`: opened through a view transition (the thumbnail grows into the
 // figure), so the framer fade is skipped.
 function FigureLightbox({ imgSrc, thumbSrc, ratio, alt, onClose, morphing }) {
+  const closeRef = useRef(null)
+
+  // Focus moves into the dialog and returns to the thumbnail on close
+  useEffect(() => {
+    const opener = document.activeElement
+    closeRef.current?.focus({ preventScroll: true })
+    return () => opener?.focus?.({ preventScroll: true })
+  }, [])
+
   useEffect(() => {
     const handleKey = (e) => { if (e.key === 'Escape') onClose() }
     window.addEventListener('keydown', handleKey)
@@ -180,15 +189,20 @@ function FigureLightbox({ imgSrc, thumbSrc, ratio, alt, onClose, morphing }) {
       exit={morphing ? undefined : { opacity: 0 }}
       transition={{ duration: 0.2 }}
       className="fixed inset-0 z-[100] flex items-center justify-center p-4"
+      role="dialog"
+      aria-modal="true"
+      aria-label={`Figure: ${alt}`}
       onClick={onClose}
     >
       <div className="absolute inset-0 bg-black/70" />
       <button
+        ref={closeRef}
+        type="button"
         onClick={(e) => { e.stopPropagation(); onClose() }}
         className="absolute top-4 right-4 z-10 w-9 h-9 rounded-full bg-white/15 flex items-center justify-center text-white/80 hover:bg-white/25 transition-colors"
         aria-label="Close"
       >
-        <svg className="w-5 h-5" fill="none" stroke="currentColor" strokeWidth="2" viewBox="0 0 24 24"><path strokeLinecap="round" d="M18 6L6 18M6 6l12 12" /></svg>
+        <svg className="w-5 h-5" fill="none" stroke="currentColor" strokeWidth="2" viewBox="0 0 24 24" aria-hidden="true"><path strokeLinecap="round" d="M18 6L6 18M6 6l12 12" /></svg>
       </button>
       <ProgressivePhoto
         src={imgSrc}
@@ -223,6 +237,11 @@ function SelectedCard({ pub }) {
     flushSync(() => { setRatio(r); setNamed(true) })
     morph(() => setLightbox(true))
   }
+  const onFigureKey = (e) => {
+    if (e.key !== 'Enter' && e.key !== ' ') return
+    e.preventDefault()
+    openFigure(e)
+  }
   const closeFigure = () => {
     if (!morphing) {
       setLightbox(false)
@@ -255,7 +274,7 @@ function SelectedCard({ pub }) {
               onClick={openFigure}
               role="button"
               tabIndex={0}
-              onKeyDown={(e) => e.key === 'Enter' && openFigure(e)}
+              onKeyDown={onFigureKey}
               aria-label={`View ${pub.title} figure`}
               className="group hidden md:block"
               style={{
@@ -338,7 +357,7 @@ function SelectedCard({ pub }) {
                 onClick={openFigure}
                 role="button"
                 tabIndex={0}
-                onKeyDown={(e) => e.key === 'Enter' && openFigure(e)}
+                onKeyDown={onFigureKey}
                 aria-label={`View ${pub.title} figure`}
                 className="md:hidden"
                 style={{
@@ -368,6 +387,8 @@ function SelectedCard({ pub }) {
           {pub.threadUrl && (
             <div className="mt-4 md:hidden">
               <button
+                type="button"
+                aria-expanded={showThread}
                 onClick={() => setShowThread(!showThread)}
                 className={`font-mono uppercase tracking-[0.1em] hover:text-navy transition-colors text-[13px] text-text/65`}
               >
@@ -534,6 +555,8 @@ export default function Publications() {
             return (
               <button
                 key={tab.key}
+                type="button"
+                aria-pressed={activeTab === tab.key}
                 onClick={() => setActiveTab(tab.key)}
                 className={`font-mono text-[14px] uppercase tracking-[0.12em] pb-1 transition-all whitespace-nowrap ${
                   activeTab === tab.key
