@@ -9,6 +9,8 @@
 //   public/images/sci-art/where-we-come-from.gif          2400x1350, 20 fps, 11 s loop
 //   public/images/sci-art/where-we-come-from.mp4          2400x1350, 30 fps
 //   public/images/sci-art-previews/where-we-come-from.webp  720 wide, 15 fps
+//   public/images/sci-art-previews/where-we-come-from-still.webp  one frame, shown
+//                                                          instead under reduced motion
 //
 // The stage is scripts/origins-gif.html, rendered one frame at a time by
 // headless Google Chrome over the DevTools protocol (no npm dependencies).
@@ -33,8 +35,9 @@ const FPS = 30
 const DPR = 2 // stage is 1200x675 CSS px → 2400x1350
 const PREVIEW = process.argv.includes('--preview')
 const STILLS = [0, 2.6, 4.2, 6.5] // seconds: map, arcs landed, photos arriving, comets
+const STILL_AT = 6.5 // the frame kept as the card's still: every arc and photo in place
 
-for (const [tool, hint] of [[CHROME, 'install Google Chrome or set CHROME_PATH'], ['ffmpeg', 'brew install ffmpeg'], ['img2webp', 'brew install webp']]) {
+for (const [tool, hint] of [[CHROME, 'install Google Chrome or set CHROME_PATH'], ['ffmpeg', 'brew install ffmpeg'], ['img2webp', 'brew install webp'], ['cwebp', 'brew install webp']]) {
   const ok = tool === CHROME ? fs.existsSync(tool) : (() => { try { execFileSync('which', [tool], { stdio: 'ignore' }); return true } catch { return false } })()
   if (!ok) { console.error(`${path.basename(tool)} not found: ${hint}`); process.exit(1) }
 }
@@ -132,5 +135,11 @@ const webp = path.join(PREVIEW_DIR, `${NAME}.webp`)
 const pngs = fs.readdirSync(webpFrames).sort().map((f) => path.join(webpFrames, f))
 execFileSync('img2webp', ['-loop', '0', '-lossy', '-q', '70', '-m', '6', '-d', String(Math.round(1000 / 15)), ...pngs, '-o', webp], { stdio: 'inherit' })
 
+// Still for visitors who prefer reduced motion: one frame, same width as the preview.
+const still = path.join(PREVIEW_DIR, `${NAME}-still.webp`)
+const stillPng = path.join(work, 'still.png')
+execFileSync('ffmpeg', ['-v', 'error', '-y', '-ss', String(STILL_AT), '-i', mp4, '-frames:v', '1', '-vf', 'scale=720:-1:flags=lanczos', stillPng], { stdio: 'inherit' })
+execFileSync('cwebp', ['-quiet', '-q', '80', stillPng, '-o', still], { stdio: 'inherit' })
+
 fs.rmSync(work, { recursive: true, force: true })
-for (const f of [gif, mp4, webp]) console.log(`${path.relative(ROOT, f)}  ${(fs.statSync(f).size / 1024 / 1024).toFixed(1)} MB`)
+for (const f of [gif, mp4, webp, still]) console.log(`${path.relative(ROOT, f)}  ${(fs.statSync(f).size / 1024 / 1024).toFixed(1)} MB`)

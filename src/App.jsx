@@ -17,6 +17,7 @@ import Footer from './components/Footer'
 import EasterEgg from './components/EasterEgg'
 import LoadingScreen from './components/LoadingScreen'
 import CommandPalette from './components/CommandPalette'
+import { MotionConfig } from 'framer-motion'
 
 // The page itself, without the overlays that only make sense in a live browser.
 // Also rendered to static HTML at build time (scripts/prerender.mjs).
@@ -54,11 +55,13 @@ export function SiteContent() {
 
 export default function App() {
   return (
-    <>
+    // reducedMotion="user": for visitors who ask for less motion, framer-motion
+    // keeps fades but drops every slide, scale and layout animation.
+    <MotionConfig reducedMotion="user">
       <LoadingScreen />
       <EasterEgg />
       <CommandPalette />
       <SiteContent />
-    </>
+    </MotionConfig>
   )
 }

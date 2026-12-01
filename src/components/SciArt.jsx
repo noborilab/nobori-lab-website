@@ -1,6 +1,7 @@
 import { motion } from 'framer-motion'
 import { sciArtItems } from '../data/sciart'
 import TypewriterLabel from './TypewriterLabel'
+import { useReducedMotion } from '../hooks/useReducedMotion'
 
 const asset = (src) => import.meta.env.BASE_URL + src.replace(/^\//, '')
 
@@ -32,6 +33,9 @@ function DownloadPill({ item, file }) {
 }
 
 function ArtCard({ item, i }) {
+  // Looping previews never stop on their own: with reduced motion show the still.
+  const reduced = useReducedMotion()
+  const preview = reduced && item.still ? item.still : item.preview
   return (
     <motion.div
       initial={{ opacity: 0, y: 30 }}
@@ -48,7 +52,7 @@ function ArtCard({ item, i }) {
         className="group relative block aspect-[4/3] bg-bg-soft overflow-hidden"
       >
         <img
-          src={asset(item.preview)}
+          src={asset(preview)}
           alt={item.title}
           loading="lazy"
           decoding="async"

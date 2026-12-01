@@ -64,7 +64,7 @@ Prioritise maintainability over cleverness. Prefer simple React components, expl
 
 ### Build
 - `npm run build` runs `vite build`, then `scripts/prerender.mjs`, which writes each page's static HTML into `dist/` (home page plus one folder per topic) and regenerates `dist/sitemap.xml`. Components rendered there must not touch `window`, `document` or `sessionStorage` during render (effects and event handlers are fine).
-- `npm run origins-gif` renders the "Where we come from" animation (origins map plus current members' photos) to `public/images/sci-art/where-we-come-from.{gif,mp4}` and its card preview in `public/images/sci-art-previews/`. Run it after `src/data/team.js` or `src/data/origins.js` changes and commit the outputs. Needs Chrome, `ffmpeg` and `img2webp` (`brew install ffmpeg webp`); `-- --preview` renders four stills for a quick look.
+- `npm run origins-gif` renders the "Where we come from" animation (origins map plus current members' photos) to `public/images/sci-art/where-we-come-from.{gif,mp4}` and its card preview (animated, plus a still for reduced motion) in `public/images/sci-art-previews/`. Run it after `src/data/team.js` or `src/data/origins.js` changes and commit the outputs. Needs Chrome, `ffmpeg`, `img2webp` and `cwebp` (`brew install ffmpeg webp`); `-- --preview` renders four stills for a quick look.
 
 ### Public assets
 - `public/images/` — publication figures, team photos, gallery images, lab logo
