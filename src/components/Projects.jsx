@@ -7,18 +7,26 @@ import TypewriterLabel from './TypewriterLabel'
 import { spotlightProps } from '../lib/spotlight'
 import { topicForProject } from '../data/topics'
 import Resources from './Resources'
+import { useReducedMotion } from '../hooks/useReducedMotion'
 
 const asset = (src) => import.meta.env.BASE_URL + src.replace(/^\//, '')
 
 // Silent looping clip that downloads and plays only near the viewport (autoPlay
 // would fetch it on page load) and pauses when scrolled away. If the browser
 // refuses to play (e.g. iOS Low Power Mode), the poster stays.
+// With reduced motion nothing plays by itself: the poster stays and the
+// visitor gets the player's own controls.
 function LazyVideo({ src, poster, className }) {
   const ref = useRef(null)
+  const reduced = useReducedMotion()
 
   useEffect(() => {
     const video = ref.current
     if (!video) return
+    if (reduced) {
+      video.pause()
+      return
+    }
     const observer = new IntersectionObserver(
       ([entry]) => {
         if (entry.isIntersecting) {
@@ -32,13 +40,14 @@ function LazyVideo({ src, poster, className }) {
     )
     observer.observe(video)
     return () => observer.disconnect()
-  }, [])
+  }, [reduced])
 
   return (
     <video
       ref={ref}
       src={src}
       poster={poster}
+      controls={reduced}
       preload="none"
       muted
       loop
