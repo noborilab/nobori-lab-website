@@ -1,4 +1,4 @@
-import { useState, useEffect, useRef, useMemo } from 'react'
+import { useState, useEffect, useRef } from 'react'
 import { motion, AnimatePresence } from 'framer-motion'
 import { teamMembers, alumni } from '../data/team'
 import { recruiting, expressionsOfInterest } from '../data/recruiting'
@@ -22,14 +22,14 @@ const HS_RADIUS   = 40
 const HS_DIAM     = 80
 const FRICTION    = 0.999
 const ROT_FRIC    = 0.996
-const RESTITUTION = 1.0   // eslint-disable-line no-unused-vars
+const RESTITUTION = 1.0
 const DROP_MARGIN = 24
 const INIT_SPEED  = 1.92
 
 // ─── Confetti ─────────────────────────────────────────────────────────────────
 function Confetti() {
   const COLORS = ['#6B8F6B', '#2E3A5C', '#E07B6A', '#F5F0E8', '#A8C5A0']
-  const particles = useMemo(() => {
+  const [particles] = useState(() => {
     return Array.from({ length: 50 }, (_, i) => {
       const left   = 10 + Math.random() * 80
       const tx     = (Math.random() - 0.5) * 400
@@ -42,7 +42,7 @@ function Confetti() {
       const circle = Math.random() > 0.5
       return { i, left, tx, ty, rot, size, color, delay, dur, circle }
     })
-  }, []) // eslint-disable-line react-hooks/exhaustive-deps
+  })
 
   return (
     <div style={{ position: 'absolute', inset: 0, pointerEvents: 'none', overflow: 'hidden', zIndex: 50 }}>
@@ -399,7 +399,7 @@ export default function Team() {
       trackGame('game_complete')
       setTimeout(() => deactivate(), 3200)
     }
-  }, [matched, gameState]) // eslint-disable-line react-hooks/exhaustive-deps
+  }, [matched, gameState])
 
   // ── Physics step (delta-time: framerate-independent) ─────────────────────
   function step(timestamp) {

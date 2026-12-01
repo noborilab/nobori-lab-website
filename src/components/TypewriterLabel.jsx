@@ -3,18 +3,17 @@ import { useReducedMotion } from '../hooks/useReducedMotion'
 
 export default function TypewriterLabel({ text, className = '', lineClassName = '' }) {
   const reduced = useReducedMotion()
-  const [visibleCount, setVisibleCount] = useState(reduced ? text.length : 0)
-  const [started, setStarted] = useState(false)
+  // With reduced motion the label is simply there: no typing, no cursor.
+  const [typedCount, setVisibleCount] = useState(0)
+  const [seen, setStarted] = useState(false)
+  const visibleCount = reduced ? text.length : typedCount
+  const started = reduced || seen
   const [cursorVisible, setCursorVisible] = useState(true)
   const containerRef = useRef(null)
 
   // IntersectionObserver — trigger once
   useEffect(() => {
-    if (reduced) {
-      setStarted(true)
-      setVisibleCount(text.length)
-      return
-    }
+    if (reduced) return
 
     const el = containerRef.current
     if (!el) return
@@ -31,7 +30,7 @@ export default function TypewriterLabel({ text, className = '', lineClassName = 
 
     observer.observe(el)
     return () => observer.disconnect()
-  }, [reduced, text.length])
+  }, [reduced])
 
   // Typewriter effect
   useEffect(() => {

@@ -1,4 +1,3 @@
-/* global process, Buffer */
 // Generates the downloadable CV PDF from the site's data files.
 //
 // - `npm run dev`: the PDF is rebuilt from the current data on every request

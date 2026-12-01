@@ -304,6 +304,11 @@ function Lightbox({ photos, index, onClose, onPrev, onNext, morphing, openedAt }
 
 /* ── Main Gallery ── */
 
+// Position of each year's first photo in the combined lightbox order
+const yearStartIndex = galleryByYear.map((_, gi) =>
+  galleryByYear.slice(0, gi).reduce((n, g) => n + g.photos.length, 0),
+)
+
 export default function Gallery() {
   const [lightboxIdx, setLightboxIdx] = useState(null)
 
@@ -347,8 +352,6 @@ export default function Gallery() {
     [],
   )
 
-  // Compute starting index for each year group
-  let runningIndex = 0
 
   return (
     <section id="gallery" className="py-16 bg-bg">
@@ -362,8 +365,7 @@ export default function Gallery() {
       {/* Year-based photo grid */}
       <div className="max-w-5xl mx-auto px-6">
         {galleryByYear.map((group, gi) => {
-          const startIndex = runningIndex
-          runningIndex += group.photos.length
+          const startIndex = yearStartIndex[gi]
           return (
             <YearSection
               key={group.year}

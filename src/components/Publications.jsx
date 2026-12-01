@@ -203,7 +203,7 @@ function FigureLightbox({ imgSrc, thumbSrc, ratio, alt, onClose, morphing }) {
   )
 }
 
-function SelectedCard({ pub, index }) {
+function SelectedCard({ pub }) {
   const [showThread, setShowThread] = useState(false)
   const [lightbox, setLightbox] = useState(false)
   // Where view transitions are available the thumbnail grows into the figure
@@ -439,7 +439,7 @@ function SelectedCard({ pub, index }) {
   )
 }
 
-function CompactRow({ pub, index }) {
+function CompactRow({ pub }) {
   return (
     <div
       className="py-3.5 border-t border-border first:border-t-0"
@@ -558,14 +558,14 @@ export default function Publications() {
           >
             {activeTab === 'selected' ? (
               <div className="space-y-5">
-                {items.map((pub, i) => (
-                  <SelectedCard key={pub.id} pub={pub} index={i} />
+                {items.map((pub) => (
+                  <SelectedCard key={pub.id} pub={pub} />
                 ))}
               </div>
             ) : (
               <div>
-                {items.map((pub, i) => (
-                  <CompactRow key={pub.id} pub={pub} index={i} />
+                {items.map((pub) => (
+                  <CompactRow key={pub.id} pub={pub} />
                 ))}
               </div>
             )}

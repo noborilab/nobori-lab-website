@@ -8,8 +8,10 @@ const CROSSFADE = 250         // ms for logo crossfade
 const EXIT_DURATION = FLYOUT_DELAY + FLYOUT_DURATION + CROSSFADE
 
 export default function LoadingScreen() {
+  // No intro on a repeat visit in the same tab, or for reduced motion.
   const [phase, setPhase] = useState(() => {
     if (sessionStorage.getItem('nobori-loaded')) return 'done'
+    if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return 'done'
     return 'loading'
   })
   const [flyTarget, setFlyTarget] = useState(null)
@@ -23,16 +25,14 @@ export default function LoadingScreen() {
     return () => { document.body.style.overflow = '' }
   }, [isActive])
 
+  // Remembered for the tab, and read by the hero to show its own logo
+  useEffect(() => {
+    if (phase === 'done') sessionStorage.setItem('nobori-loaded', '1')
+  }, [phase])
+
   // Loading phase timer
   useEffect(() => {
     if (phase !== 'loading') return
-
-    const reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches
-    if (reduced) {
-      sessionStorage.setItem('nobori-loaded', '1')
-      setPhase('done')
-      return
-    }
 
     // Leave as soon as the logo and fonts are ready (after a short minimum so
     // the intro is not a flash), instead of holding every visitor for a fixed time.
@@ -76,7 +76,6 @@ export default function LoadingScreen() {
 
     // Remove loading screen after crossfade completes
     const doneTimer = setTimeout(() => {
-      sessionStorage.setItem('nobori-loaded', '1')
       setPhase('done')
     }, EXIT_DURATION + 50)
 

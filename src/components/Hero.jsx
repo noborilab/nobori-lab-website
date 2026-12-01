@@ -48,9 +48,7 @@ export default function Hero() {
     const handler = () => setLogoReady(true)
     window.addEventListener('hero-logo-ready', handler)
     // Fallback: check if loading already completed (reduced motion / race)
-    if (sessionStorage.getItem('nobori-loaded')) {
-      setLogoReady(true)
-    }
+    if (sessionStorage.getItem('nobori-loaded')) handler()
     return () => window.removeEventListener('hero-logo-ready', handler)
   }, [logoReady])
 

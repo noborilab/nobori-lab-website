@@ -103,6 +103,7 @@ function ForceGarden({ members, areas, edges: rawEdges, reduced }) {
 
     initPosRef.current = nodes.map(n => ({ x: n.x, y: n.y }))
     nodesRef.current   = nodes
+    // eslint-disable-next-line react-hooks/set-state-in-effect -- the settled layout only exists after the simulation has run
     setPositions(nodes.map(n => ({ x: n.x, y: n.y })))
 
     if (!reduced) {

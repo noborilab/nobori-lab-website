@@ -170,7 +170,6 @@ for (const file of files) {
   if (score >= THRESHOLD && pub) {
     destFile = standardName(pub)
     const destPath = join(FOLDER, destFile)
-    const newPublicPath = `/images/publications/first-pages/${destFile}`
 
     // Rename if needed
     if (destFile !== file) {

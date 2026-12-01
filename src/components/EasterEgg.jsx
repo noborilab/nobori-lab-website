@@ -38,7 +38,7 @@ function makeParticles(count) {
 }
 
 function Confetti() {
-  const particles = useRef(makeParticles(50)).current
+  const [particles] = useState(() => makeParticles(50))
 
   return (
     <>
