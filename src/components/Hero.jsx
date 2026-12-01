@@ -163,7 +163,7 @@ export default function Hero() {
           style={parallax ? { opacity: contentOpacity, willChange: 'opacity' } : undefined}
           className="mt-6 inline-flex items-center gap-2 rounded-full border border-coral/40 bg-coral/5 px-4 py-1.5 font-mono text-[13px] uppercase tracking-[0.1em] text-navy hover:bg-coral/15 transition-colors text-center"
         >
-          <span className="h-1.5 w-1.5 rounded-full bg-coral" aria-hidden="true" />
+          <span className="h-1.5 w-1.5 shrink-0 rounded-full bg-coral" aria-hidden="true" />
           {recruiting.shortText} <span aria-hidden="true">&rarr;</span>
         </motion.a>
       )}
@@ -178,18 +178,19 @@ export default function Hero() {
           style={parallax ? { opacity: contentOpacity, willChange: 'opacity' } : undefined}
           className={`${recruiting.active ? 'mt-3' : 'mt-6'} inline-flex items-center gap-2 rounded-full border border-sage/50 bg-sage/10 px-4 py-1.5 font-mono text-[13px] uppercase tracking-[0.1em] text-navy hover:bg-sage/20 transition-colors text-center`}
         >
-          <span className="h-1.5 w-1.5 rounded-full bg-sage" aria-hidden="true" />
+          <span className="h-1.5 w-1.5 shrink-0 rounded-full bg-sage" aria-hidden="true" />
           {expressionsOfInterest.shortText} <span aria-hidden="true">&rarr;</span>
         </motion.a>
       )}
 
-      {/* Scroll indicator — desktop only */}
+      {/* Scroll indicator — desktop only, and only where the window is tall
+          enough that it does not sit on top of the links above it */}
       <motion.div
         initial={{ opacity: 0 }}
         animate={{ opacity: 1 }}
         transition={{ delay: 1.4 }}
         style={parallax ? { opacity: contentOpacity, willChange: 'opacity' } : undefined}
-        className="absolute bottom-10 hidden md:block"
+        className="absolute bottom-10 hidden md:[@media(min-height:900px)]:block"
         aria-hidden="true"
       >
         <motion.div
