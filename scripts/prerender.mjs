@@ -3,7 +3,7 @@
 //      search engines, link previews and AI crawlers get the real content
 //      instead of an empty <div> (the browser bundle then takes over as before);
 //   2. gives topic pages (/phytomap/, /primer-cells/) their own index.html with
-//      their own title, description and canonical URL;
+//      their own title, description, canonical URL and structured data;
 //   3. writes sitemap.xml listing every page with today's date.
 // Pages come from `routes` in src/prerender.jsx.
 
@@ -14,6 +14,7 @@ import { readFile, writeFile, mkdir, rm } from 'node:fs/promises'
 import { existsSync } from 'node:fs'
 import { fileURLToPath, pathToFileURL } from 'node:url'
 import path from 'node:path'
+import { topicPageData, safeJson } from './structured-data.js'
 
 const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..')
 const dist = path.join(root, 'dist')
@@ -60,7 +61,13 @@ async function main() {
   for (const route of routes) {
     const body = route.render()
     let html = template.replace(mount, () => `<div id="root">${body}</div>`)
-    if (route.head) html = setHead(html, { ...route.head, url: SITE_URL + route.path })
+    if (route.head) {
+      const url = SITE_URL + route.path
+      html = setHead(html, { ...route.head, url })
+      // The page's own structured data, next to the site-wide block
+      const data = topicPageData({ name: route.head.name, description: route.head.description, url, faq: route.head.faq })
+      html = html.replace('</head>', () => `  <script type="application/ld+json">${safeJson(data)}</script>\n  </head>`)
+    }
 
     // Every image the static HTML points at must exist in the build.
     for (const [, src] of body.matchAll(/<img[^>]+src="(\/assets\/[^"]+)"/g)) {

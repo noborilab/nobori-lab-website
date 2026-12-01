@@ -3,10 +3,23 @@
 // Sourcing from the data modules keeps the structured data from drifting.
 
 import { org, pi, SITE_URL } from '../src/data/identity.js'
-import { selected } from '../src/data/publications.js'
+import { selected, originalArticles, reviews } from '../src/data/publications.js'
 
 const ORG_ID = `${SITE_URL}/#lab`
 const PI_ID = `${SITE_URL}/#pi`
+export const SITE_ID = `${SITE_URL}/#website`
+
+// Lets search engines show "Nobori Lab" as the site name.
+function websiteNode() {
+  return {
+    '@type': 'WebSite',
+    '@id': SITE_ID,
+    name: org.name,
+    url: SITE_URL,
+    inLanguage: 'en-GB',
+    publisher: { '@id': ORG_ID },
+  }
+}
 
 function organizationNode() {
   return {
@@ -44,29 +57,71 @@ function personNode() {
   }
 }
 
+// Every paper once (the same paper can sit in more than one list). The author
+// strings in publications.js are abbreviated ("...", "et al."), so only the PI,
+// who is an author of each, is named; the journal, not the lab, is the publisher.
 function publicationNodes() {
-  return selected
-    .filter((p) => p.link)
-    .map((p) => ({
-      '@type': 'ScholarlyArticle',
-      name: p.title,
-      headline: p.title,
-      datePublished: String(p.year),
-      url: p.link,
-      isPartOf: { '@type': 'Periodical', name: p.journal },
-      author: { '@id': PI_ID },
-      publisher: { '@id': ORG_ID },
-    }))
+  const seen = new Set()
+  return [...selected, ...originalArticles, ...reviews]
+    .filter((p) => p.link && !seen.has(p.title) && seen.add(p.title))
+    .map((p) => {
+      const doi = p.link.match(/doi\.org\/(10\..+)$/)?.[1]
+      return {
+        '@type': 'ScholarlyArticle',
+        name: p.title,
+        headline: p.title,
+        datePublished: String(p.year),
+        url: p.link,
+        ...(doi && { identifier: { '@type': 'PropertyValue', propertyID: 'DOI', value: doi } }),
+        isPartOf: { '@type': 'Periodical', name: p.journal },
+        author: { '@id': PI_ID },
+      }
+    })
+}
+
+// Topic pages (/phytomap/, /primer-cells/): what the page is, where it sits in
+// the site and, when the topic has an FAQ, its questions and answers.
+export function topicPageData({ name, description, url, faq = [] }) {
+  const graph = [
+    {
+      '@type': 'WebPage',
+      '@id': `${url}#page`,
+      url,
+      name,
+      description,
+      inLanguage: 'en-GB',
+      isPartOf: { '@id': SITE_ID },
+      about: { '@id': ORG_ID },
+    },
+    {
+      '@type': 'BreadcrumbList',
+      itemListElement: [
+        { '@type': 'ListItem', position: 1, name: org.name, item: SITE_URL },
+        { '@type': 'ListItem', position: 2, name, item: url },
+      ],
+    },
+  ]
+  if (faq.length) {
+    graph.push({
+      '@type': 'FAQPage',
+      mainEntity: faq.map((item) => ({
+        '@type': 'Question',
+        name: item.q,
+        acceptedAnswer: { '@type': 'Answer', text: item.a },
+      })),
+    })
+  }
+  return { '@context': 'https://schema.org', '@graph': graph }
 }
 
 export function buildStructuredData() {
-  const graph = [organizationNode(), personNode(), ...publicationNodes()]
+  const graph = [websiteNode(), organizationNode(), personNode(), ...publicationNodes()]
   return { '@context': 'https://schema.org', '@graph': graph }
 }
 
 // Escape the two characters that can break out of a <script> context or an
 // HTML attribute; JSON.stringify handles the rest.
-function safeJson(obj) {
+export function safeJson(obj) {
   return JSON.stringify(obj).replace(/</g, '\\u003c').replace(/&/g, '\\u0026')
 }
 

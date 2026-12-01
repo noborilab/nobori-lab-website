@@ -15,7 +15,7 @@ export const routes = [
   { path: '/', head: null, render: () => renderToString(<SiteContent />) },
   ...topics.map((topic) => ({
     path: topic.path,
-    head: { title: topic.metaTitle, description: topic.metaDescription },
+    head: { title: topic.metaTitle, description: topic.metaDescription, name: topic.title, faq: topic.faq },
     render: () => renderToString(<TopicPage topic={topic} />),
   })),
 ]
