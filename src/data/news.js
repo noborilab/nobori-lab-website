@@ -1,5 +1,17 @@
 export const newsItems = [
   {
+    id: 20,
+    date: 'Dec 2026',
+    title: 'Lab Christmas party',
+    description: 'The lab got together in paper crowns to celebrate the end of the year.',
+    tag: 'Lab',
+    color: 'sage',
+    link: 'https://x.com/nobolly/status/2128893634863144990',
+    image: '/images/lab/2026/lab-christmas-party-dec-2026.jpg',
+    imageAlt: 'Lab members in paper crowns smiling around a festively decorated table in a meeting room',
+    imageCaption: 'Lab Christmas party',
+  },
+  {
     id: 19,
     date: 'Nov 2026',
     title: 'Welcome Mario Herrera-Degracia',
