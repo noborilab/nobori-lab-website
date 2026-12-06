@@ -43,7 +43,8 @@ Prioritise maintainability over cleverness. Prefer simple React components, expl
 - `src/data/team.js` — current members and alumni
 - `src/data/news.js` — news items
 - `src/data/projects.js` — research projects
-- `src/data/gallery.js` — lab photo gallery
+- `src/data/gallery.js` — lab photo gallery; photos show newest first within each year
+- `src/data/gallery-dates.json` — when each gallery photo was taken, which sets that order; `npm run optimize-images` adds EXIF dates for new photos and never overwrites an entry, so dates for photos without EXIF data are added by hand (any precision: `"2025-09"`, or `"2025"` if only the year is known)
 - `src/data/origins.js` — countries lab members come from, for the "Where we come from" map (aggregate lists only, never tied to individuals)
 - `src/data/sciart.js` — Sci-Art downloads; cards are built from the files in `public/images/sci-art/`
 
@@ -190,6 +191,7 @@ When the user says **"process inbox"**, inspect and process all relevant inbox a
    ```
 2. Move JPG/PNG files to `public/images/lab/<year>/`.
 3. Clear processed gallery entries from `inbox/updates.md`.
+4. When `npm run optimize-images` (below) reports a photo with no date, add its date to `src/data/gallery-dates.json` from what is known (filename, a related news item, the user). Do not guess a precise date.
 
 HEIC rule:
 - HEIC conversion also applies to `inbox/members/` and any HEIC files found directly in `public/images/lab/` subfolders.

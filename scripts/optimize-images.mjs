@@ -13,6 +13,10 @@
 // by this step and are still used for lightboxes and downloads. Needs `cwebp`
 // (brew install webp). Commit src/assets/thumbs/ along with the images.
 //
+// It also records when each gallery photo was taken in
+// src/data/gallery-dates.json, which orders the gallery (see updateGalleryDates).
+// That runs with --thumbs-only too; commit it with the photos.
+//
 // Hand-made derivatives (regenerate only if the logo or video changes):
 //   public/images/lab-logo.webp           still logo, 1000px:
 //     sips -Z 1000 -s format png public/images/lab-logo.png --out /tmp/logo.png
@@ -151,30 +155,83 @@ function optimizeFavicon() {
 // (cwebp ignores the tag). Mirrored orientations are rare enough to skip.
 const ROTATION = { 3: 180, 6: 90, 8: 270 }
 
-// Read the EXIF orientation tag (0x0112) of a JPEG; 1 when absent. Parsed by
-// hand because `sips -g orientation` reports <nil> even when the tag is set.
-function exifOrientation(file) {
-  if (!/\.jpe?g$/i.test(file)) return 1
+// Read a JPEG's EXIF orientation (0x0112; 1 when absent) and when it was taken
+// (DateTimeOriginal, 0x9003, as "YYYY-MM-DDTHH:MM"; null when absent). Parsed
+// by hand because `sips -g orientation` reports <nil> even when the tag is set.
+function readExif(file) {
+  const none = { orientation: 1, taken: null }
+  if (!/\.jpe?g$/i.test(file)) return none
   const buf = fs.readFileSync(file)
   let off = 2
-  while (off + 4 < buf.length && buf[off] === 0xff) {
-    const marker = buf[off + 1]
-    if (marker === 0xda) break // start of image data: no more metadata
-    if (marker === 0xe1 && buf.toString('latin1', off + 4, off + 10) === 'Exif\0\0') {
-      const tiff = off + 10
-      const le = buf.toString('latin1', tiff, tiff + 2) === 'II'
-      const u16 = (o) => (le ? buf.readUInt16LE(o) : buf.readUInt16BE(o))
-      const u32 = (o) => (le ? buf.readUInt32LE(o) : buf.readUInt32BE(o))
-      const ifd = tiff + u32(tiff + 4)
-      for (let i = 0, n = u16(ifd); i < n; i++) {
-        const entry = ifd + 2 + i * 12
-        if (u16(entry) === 0x0112) return u16(entry + 8)
+  try {
+    while (off + 4 < buf.length && buf[off] === 0xff) {
+      const marker = buf[off + 1]
+      if (marker === 0xda) break // start of image data: no more metadata
+      if (marker === 0xe1 && buf.toString('latin1', off + 4, off + 10) === 'Exif\0\0') {
+        const tiff = off + 10
+        const le = buf.toString('latin1', tiff, tiff + 2) === 'II'
+        const u16 = (o) => (le ? buf.readUInt16LE(o) : buf.readUInt16BE(o))
+        const u32 = (o) => (le ? buf.readUInt32LE(o) : buf.readUInt32BE(o))
+        // Entry offsets of the IFD at `ifd` (relative to the TIFF header), by tag
+        const entries = (ifd) => {
+          const out = {}
+          for (let i = 0, n = u16(tiff + ifd); i < n; i++) out[u16(tiff + ifd + 2 + i * 12)] = tiff + ifd + 2 + i * 12
+          return out
+        }
+        const ifd0 = entries(u32(tiff + 4))
+        const orientation = ifd0[0x0112] ? u16(ifd0[0x0112] + 8) : 1
+        const exif = ifd0[0x8769] ? entries(u32(ifd0[0x8769] + 8)) : {}
+        let taken = null
+        if (exif[0x9003]) {
+          const at = tiff + u32(exif[0x9003] + 8)
+          const m = buf.toString('latin1', at, at + 16).match(/^(\d{4}):(\d\d):(\d\d) (\d\d):(\d\d)/)
+          if (m && m[1] !== '0000') taken = `${m[1]}-${m[2]}-${m[3]}T${m[4]}:${m[5]}`
+        }
+        return { orientation, taken }
       }
-      return 1
+      off += 2 + buf.readUInt16BE(off + 2)
     }
-    off += 2 + buf.readUInt16BE(off + 2)
+  } catch {
+    // Malformed metadata: treat as absent
   }
-  return 1
+  return none
+}
+
+// Gallery photos are shown newest first within each year, by the dates in
+// src/data/gallery-dates.json, keyed by path under public/images/lab/
+// ("2026/IMG_0427.JPG": "2026-05-04T15:13"). New photos get the time they were
+// taken from their EXIF data. Existing entries are never overwritten, so dates
+// added or corrected by hand stick; any precision works ("2025-09", or "2025"
+// when only the year is known). Photos with no date are listed so one can be
+// added by hand; until then they sort last in their year.
+const DATES_FILE = path.join(ROOT, 'src/data/gallery-dates.json')
+
+function updateGalleryDates() {
+  const dates = fs.existsSync(DATES_FILE) ? JSON.parse(fs.readFileSync(DATES_FILE, 'utf8')) : {}
+  const photos = walk(GALLERY_DIR)
+    .map((f) => path.relative(GALLERY_DIR, f).split(path.sep).join('/'))
+    .filter((rel) => /^\d{4}\/[^/]+$/.test(rel)) // year folders only, as in gallery.js
+    .sort()
+  const next = {}
+  for (const rel of photos) {
+    if (dates[rel]) {
+      next[rel] = dates[rel]
+      continue
+    }
+    const { taken } = readExif(path.join(GALLERY_DIR, rel))
+    if (taken) {
+      next[rel] = taken
+      console.log(`date ${rel}: ${taken} (EXIF)`)
+    } else {
+      console.log(`date ${rel}: none found; add one by hand to src/data/gallery-dates.json`)
+    }
+  }
+  for (const rel of Object.keys(dates)) {
+    if (!(rel in next)) console.log(`date ${rel}: dropped (photo no longer exists)`)
+  }
+  if (!DRY && JSON.stringify(next) !== JSON.stringify(dates)) {
+    fs.writeFileSync(DATES_FILE, JSON.stringify(next, null, 2) + '\n')
+  }
 }
 
 const thumbPathFor = (rel) => path.join(THUMBS_DIR, `${rel}.webp`)
@@ -195,7 +252,7 @@ function makeThumb(file, rule, tmpDir) {
     long,
     rule.longEdge ?? Math.round((rule.shortEdge * long) / short),
   )
-  const orientation = exifOrientation(file)
+  const { orientation } = readExif(file)
 
   const tmp = path.join(tmpDir, 'thumb.png')
   const args = ['-s', 'format', 'png']
@@ -253,6 +310,8 @@ function generateThumbs() {
 }
 
 console.log(DRY ? '— dry run —' : '— optimizing images —')
+// Dates first: they are read from EXIF data, which re-encoding could drop
+updateGalleryDates()
 if (!THUMBS_ONLY) {
   for (const f of walk(GALLERY_DIR)) optimizeGalleryFile(f)
   optimizeFavicon()

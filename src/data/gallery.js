@@ -1,3 +1,5 @@
+import photoDates from './gallery-dates.json'
+
 export const labMoments = [
   {
     id: 'gp-202607',
@@ -26,8 +28,8 @@ export const labMoments = [
 ]
 
 // Auto-detect images from year folders at build time.
-// To add photos: just drop files into public/images/lab/<year>/
-// and rebuild. No code changes needed.
+// To add photos: just drop files into public/images/lab/<year>/, run
+// `npm run optimize-images` (thumbs and dates) and rebuild. No code changes needed.
 const imageModules = import.meta.glob(
   '/public/images/lab/{2024,2025,2026,2027,2028,2029,2030}/*.{jpg,JPG,jpeg,JPEG,png,PNG}',
   { eager: false },
@@ -45,10 +47,25 @@ for (const path of Object.keys(imageModules)) {
   yearMap[year].push({ src: stripped, name: filename, year })
 }
 
-// Sort years descending, filenames ascending within each year
+// When each photo was taken, keyed by "<year>/<filename>". Kept up to date by
+// `npm run optimize-images` from EXIF data; dates without it are added by hand.
+// Any precision: "2026-05-04T15:13", "2025-09-28", "2025-08" or just "2025".
+const dateOf = (photo) => photoDates[`${photo.year}/${photo.name}`] ?? ''
+
+// Newest first. The dates compare as text, so a month-only date sorts after the
+// exact dates in that month, and undated photos go last. Ties fall back to the
+// filename, also descending (camera numbers count up).
+function newestFirst(a, b) {
+  const da = dateOf(a)
+  const db = dateOf(b)
+  if (da !== db) return da < db ? 1 : -1
+  return b.name.localeCompare(a.name, undefined, { numeric: true })
+}
+
+// Sort years descending, photos newest first within each year
 export const galleryByYear = Object.keys(yearMap)
   .sort((a, b) => b.localeCompare(a))
   .map((year) => ({
     year,
-    photos: yearMap[year].sort((a, b) => a.name.localeCompare(b.name)),
+    photos: yearMap[year].sort(newestFirst),
   }))
