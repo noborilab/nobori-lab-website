@@ -21,5 +21,5 @@ export const expressionsOfInterest = {
   active: true,
   code: 'REGGEN-2026',
   title: 'Regulatory genomics and machine learning',
-  shortText: 'Expressions of interest: regulatory genomics & machine learning',
+  shortText: "We're hiring: regulatory genomics & machine learning",
 }

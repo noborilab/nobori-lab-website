@@ -81,15 +81,15 @@ function ExpressionsOfInterestCard() {
       className="mb-6 scroll-mt-24 rounded-lg border border-sage/40 bg-sage/5 p-4 md:p-5"
     >
       <p className="font-mono text-[11px] uppercase tracking-[0.15em] text-sage-ink">
-        Expressions of interest &middot; {expressionsOfInterest.code}
+        We&rsquo;re hiring &middot; {expressionsOfInterest.code}
       </p>
       <h4 className="mt-1.5 font-display text-[21px] font-semibold text-navy leading-snug">
         {expressionsOfInterest.title}
       </h4>
       <p className="mt-2 text-[16px] text-text/65 leading-relaxed">
-        We welcome inquiries from people at any career stage with strong
-        foundations in regulatory genomics or machine learning and fluency
-        with agentic coding tools. No plant background is required.
+        We&rsquo;re looking for someone with a strong background in regulatory
+        genomics or machine learning. We welcome inquiries from people at any
+        career stage. No plant biology background is required.
       </p>
       <button
         type="button"
@@ -119,58 +119,61 @@ function ExpressionsOfInterestCard() {
             <div className="pt-4 space-y-3 text-[16px] text-text/65 leading-relaxed">
               <p>
                 We are building predictive models to understand how gene
-                regulation shapes plant immune cell states. You&rsquo;ll work
-                with experimental colleagues to test predictions and help shape
-                what we measure next. We have a growing collection of unique
-                single-cell, spatial and regulatory genomics data, much of it
-                unpublished, and dedicated GPUs to support rapid model
-                development. We work mainly in Arabidopsis and are expanding
-                into crops.
+                regulation shapes plant immune cell states. For example, what
+                makes the same regulatory sequence active in one cell state but
+                not another? Can we predict which sequence changes would alter
+                that pattern? You&rsquo;ll have room to develop your own
+                questions and work with experimental colleagues to test
+                predictions and help shape what we measure next.
+              </p>
+              <p>
+                We have a growing collection of single-cell, spatial and
+                regulatory genomics datasets, many of them unpublished, and
+                dedicated GPUs for model development. We work mainly in{' '}
+                <em>Arabidopsis</em> and are expanding into crops.
               </p>
               <p>
                 We have funding to recruit and are flexible about the role and
-                research focus. We would like to discuss how these could fit
-                your experience and interests. Informal inquiries are welcome
-                {recruiting.active
-                  ? '; this opportunity is separate from the advertised position above.'
-                  : '.'}
+                research focus. We&rsquo;d be happy to discuss how these could
+                fit your experience and interests.
+                {recruiting.active &&
+                  ' This opportunity is separate from the advertised position above.'}
               </p>
               <p>
-                Please{' '}
+                If you&rsquo;re interested, please{' '}
                 <a
                   href="mailto:tatsuya.nobori@tsl.ac.uk?subject=REGGEN-2026%20%E2%80%93%20%5BYour%20name%5D"
                   className="text-navy underline underline-offset-2 hover:text-sage-ink transition-colors"
                 >
-                  email Tatsuya
+                  email your CV to Tatsuya
                 </a>{' '}
-                your <span className="text-sage-ink font-medium">CV</span> with the
-                subject line{' '}
+                with the subject line{' '}
                 <span className="font-mono text-[14px] text-navy whitespace-nowrap">
                   REGGEN-2026 &ndash; [Your name]
                 </span>
-                . In a short email, please tell us:
+                . In a short email, please cover both points below.
               </p>
               <ul className="space-y-2 pl-5">
                 <li className="list-disc">
                   <span className="text-navy font-medium">
-                    Your relevant experience.
+                    A project you contributed to.
                   </span>{' '}
-                  Describe one project you contributed to, making your own
-                  contribution clear. Include a link to code, a paper or
-                  another example of your work if available.
+                  What question were you trying to answer, what was your
+                  contribution, and what was one decision you made that shaped
+                  the work? Please include a link to code, a paper or another
+                  example of your work if available.
                 </li>
                 <li className="list-disc">
                   <span className="text-navy font-medium">
-                    What you want from your next career step.
+                    What you&rsquo;d like to do next.
                   </span>{' '}
-                  What would you like to achieve or learn? Please also indicate
-                  the type of opportunity you are seeking and your likely
-                  availability.
+                  What would you like to investigate or learn? Please also tell
+                  us what kind of opportunity you&rsquo;re looking for and when
+                  you might be available.
                 </li>
               </ul>
               <p className="text-[14px] text-text/65 italic">
-                A formal research proposal is not needed. Inquiries that do not
-                follow these instructions may not be considered.
+                A formal research proposal is not needed.
               </p>
             </div>
           </motion.div>
